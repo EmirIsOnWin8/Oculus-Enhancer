@@ -1,21 +1,27 @@
 # Oculus-Enhancer
 <img width="1080" height="1080" alt="image" src="https://github.com/user-attachments/assets/e940b00d-8e84-443d-a6dc-59ceccd3b4a5" />
 
-Oculus Enhancer is a Tool/Utility for Oculus Link's Dash Environment and It helps you customize your Dash in a bunch of different ways such as Void Layout, Fog Color, Restoring 2018 Dash Icons and Oculus Enhancer also has support for the Oculus Home Remitted project, featuring a built-in install section for Oculus Home 2.0 and the Remitted Client. The Oculus Home Remitted Repo can be found here : https://github.com/memoization/Oculus-Home-Remitted
+Oculus Enhancer is a Tool/Utility for Oculus Link's (Meta Horizon Link's) Dash Environment and It helps you customize your Dash in a bunch of different ways such as changing the Void Layout, Fog Color, and also Restoring the 2018 Dash Icons on the Dash Bar. Oculus Enhancer also has support for the Oculus Home Remitted project, featuring a built-in install section for Oculus Home 2.0 and the Remitted Client. The Oculus Home Remitted Repo can be found here : https://github.com/memoization/Oculus-Home-Remitted . Oculus Enhancer supports the latest verison of the Meta Horizon Link Software.
+## Features
+*- Restoring 2018 Dash-Bar Icons*
 
-**How to use**
+*- Restoring Oculus Logo on Dash-Bar*
 
+*- Changing Void Fog Color*
 
-<img width="1030" height="587" alt="image" src="https://github.com/user-attachments/assets/9a4ff3fb-6ccb-4bf5-b37b-d56e1ee091de" />
-Open the Executable with Administrator Permissions and select the path of your "oculus-dash" folder using the Folder Icon to the right of the path.
-----------------------------------------------------------------------------------------------------------
+*- Changing Void Layout (Grid, Dotted)*
 
-<img width="1033" height="589" alt="image" src="https://github.com/user-attachments/assets/873b0d57-99cf-40b8-b954-81f309f679ba" />
-Select your preferred Void Layout and pick your Fog Color, then choose if you want to restore the Oculus Logo and 2018 Dash Icons and proceed with the Continue button.
-----------------------------------------------------------------------------------------------------------
+*- Installing Home 2.0 and Remitted Client*
 
-<img width="1027" height="590" alt="image" src="https://github.com/user-attachments/assets/87aca876-de30-442c-a5dd-2b64f7351bf0" />
-Choose if you want to Install and Setup Oculus Home 2.0 or Skip Home 2.0, and finish the installation.
-----------------------------------------------------------------------------------------------------------
-<img width="1032" height="588" alt="image" src="https://github.com/user-attachments/assets/d086e915-fdf7-4205-9c56-1a0492879f66" />
-That was all and you are now finished with Customizing Oculus Dash.
+# How to Install
+
+1. Download the Latest Version of **Oculus Enhancer (OculusDashEnhancer)** from [here](https://github.com/EmirIsOnWin8/Oculus-Enhancer/releases/latest).
+2. Open the file you downloaded, **OculusEnhancer.exe** using Administrator Rights.
+3. Select your **"oculus-dash"** folder in **"Program/Files/Oculus/Support/"** and press Continue
+4. Customize the **Layout**, **Fog Color** & choose to restore the **2018 Dash-Bar Icons** & **Oculus Logo** to continue.
+5. Choose to Install **Home 2.0 & Home Remitted** or skip the **Oculus Home 2.0** Installation.
+6. Restart **Oculus Link (Meta Horizon Link)** and see the changes inside of **Dash** in VR.
+
+# Planned Features
+
+1. Offline Local Dash Avatar-Editor
