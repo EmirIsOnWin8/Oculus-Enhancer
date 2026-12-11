@@ -17,7 +17,7 @@ Oculus Enhancer is a Tool/Utility for Oculus Link's (Meta Horizon Link's) Dash E
 
 1. Download the Latest Version of **Oculus Enhancer (OculusDashEnhancer)** from [here](https://github.com/EmirIsOnWin8/Oculus-Enhancer/releases/latest).
 2. Open the file you downloaded, **OculusEnhancer.exe** using Administrator Rights.
-3. Select your **"oculus-dash"** folder in **"Program/Files/Oculus/Support/"** and press Continue
+3. Select your **"oculus-dash"** folder in **"Program Files/Oculus/Support/"** and press Continue
 4. Customize the **Layout**, **Fog Color** & choose to restore the **2018 Dash-Bar Icons** & **Oculus Logo** to continue.
 5. Choose to Install **Home 2.0 & Home Remitted** or skip the **Oculus Home 2.0** Installation.
 6. Restart **Oculus Link (Meta Horizon Link)** and see the changes inside of **Dash** in VR.
