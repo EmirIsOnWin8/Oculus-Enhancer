@@ -14,6 +14,12 @@ Oculus Enhancer is a Tool/Utility for Oculus Link's (Meta Horizon Link's) Dash E
 
 *- Installing Home 2.0 and Remitted Client*
 
+*- Restoring 2018 Gradient to Panels*
+
+*-Bringing back Home Button (for decoration purposes)*
+
+*- Restoring Friends and Requests tab in Social (not working yet)*
+
 # How to Install
 
 1. Download the Latest Version of **Oculus Enhancer (OculusDashEnhancer)** from [here](https://github.com/EmirIsOnWin8/Oculus-Enhancer/releases/latest).
