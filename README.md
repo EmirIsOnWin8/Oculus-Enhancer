@@ -1,5 +1,6 @@
-# Oculus-Enhancer
-<img width="1080" height="1080" alt="image" src="https://github.com/user-attachments/assets/e940b00d-8e84-443d-a6dc-59ceccd3b4a5" />
+# Oculus Link Enhancer
+<img width="5983" height="4065" alt="Link Enhancer Banner" src="https://github.com/user-attachments/assets/9fefe36c-e1e5-4cb6-9eda-3728b14d9a32" />
+
 
 Oculus Enhancer is a Tool/Utility for Oculus Link's (Meta Horizon Link's) Dash Environment and It helps you customize your Dash in a bunch of different ways such as changing the Void Layout, Fog Color, and also Restoring the 2018 Dash Icons on the Dash Bar. Oculus Enhancer also has support for the Oculus Home Remitted project, featuring a built-in install section for Oculus Home 2.0 and the Remitted Client. The Oculus Home Remitted Repo can be found here : https://github.com/memoization/Oculus-Home-Remitted . Oculus Enhancer supports the latest verison of the Meta Horizon Link Software.
 ## Features
