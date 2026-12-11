@@ -1,0 +1,1 @@
+function s(){return!0}e.getDefaultViewTab=function(){return'upcoming_events'}
