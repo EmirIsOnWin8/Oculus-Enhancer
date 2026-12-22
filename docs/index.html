@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oculus Link Enhancer — Welcome back to Rift</title>
+  <style>
+    @font-face {
+      font-family: 'OculusSans';
+      src: url('Assets/OculusSans-Thin.ttf') format('truetype');
+      font-weight: 100;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'OculusSans';
+      src: url('Assets/OculusSans-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'OculusSans';
+      src: url('Assets/OculusSans-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'OculusSans';
+      src: url('Assets/OculusSans-Normal.ttf') format('truetype');
+      font-weight: 450;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'OculusSans';
+      src: url('Assets/OculusSans-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'OculusSans';
+      src: url('Assets/OculusSans-DemiBold.ttf') format('truetype');
+      font-weight: 650;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'OculusSans';
+      src: url('Assets/OculusSans-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-page: #d4d4d4;
+      --bg-card: #ffffff;
+      --bg-header: #0d0d0f;
+      --bg-footer-top: #18181b;
+      --bg-footer-bottom: #09090b;
+      --text-primary: #111111;
+      --text-muted: #7a7a7a;
+      --text-light: #f4f4f5;
+      --accent-purple: #5b00a8;
+      --accent-purple-glow: #c026ff;
+      --border-subtle: #c8c8c8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'OculusSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      height: 76px;
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(24px, 4vw, 56px);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: min(1760px, 94vw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .brand-link {
+      position: absolute;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #e4e4e7;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Description / Welcome Section */
+    .welcome-section {
+      background-color: var(--bg-page);
+      padding: 36px 20px 44px;
+      text-align: center;
+    }
+
+    .dash-bar-wrap {
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .dash-bar-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .welcome-title {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 300;
+      color: #111111;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .welcome-title strong {
+      font-weight: 700;
+    }
+
+    .welcome-subtitle {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 14px;
+      color: #6f6f73;
+      font-weight: 400;
+    }
+
+    /* Download / Hero Banner Section */
+    .download-section {
+      position: relative;
+      width: 100%;
+      min-height: clamp(540px, 68vh, 760px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: #0b0d17;
+    }
+
+    .download-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.68) contrast(1.06);
+    }
+
+    .download-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 96px 24px;
+      color: #ffffff;
+    }
+
+    .download-heading {
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.78);
+    }
+
+    .download-tagline {
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 300;
+      color: #f4f4f5;
+      margin-top: 8px;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.82);
+    }
+
+    .download-btn {
+      display: inline-block;
+      padding: 11px 44px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: transparent;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: background-color 0.5s ease 0s, color 0.5s ease 0s, border-color 0.5s ease 0s;
+    }
+
+    .download-btn:hover {
+      background-color: #ffffff;
+      border-color: #ffffff;
+      color: #000000;
+      opacity: 1;
+      transition: none;
+    }
+
+    /* Supported Devices Section */
+    .devices-section {
+      background-color: var(--bg-page);
+      padding: clamp(56px, 5vw, 96px) clamp(28px, 4vw, 64px) clamp(68px, 6vw, 112px);
+    }
+
+    .devices-heading {
+      text-align: center;
+      font-size: clamp(32px, 3vw, 52px);
+      font-weight: 300;
+      color: #18181b;
+      margin-bottom: clamp(36px, 3.5vw, 64px);
+    }
+
+    .devices-grid {
+      max-width: min(1760px, 92vw);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 0;
+      align-items: start;
+    }
+
+    .device-column {
+      padding: 0 clamp(28px, 3vw, 64px);
+      text-align: center;
+    }
+
+    .device-column + .device-column {
+      border-left: 1px solid #9e9e9e;
+    }
+
+    .column-title {
+      font-size: clamp(24px, 1.9vw, 34px);
+      font-weight: 300;
+      color: #52525b;
+      margin-bottom: clamp(28px, 2.5vw, 44px);
+    }
+
+    .pcvr-devices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(18px, 1.8vw, 36px);
+      align-items: end;
+    }
+
+    .quest-devices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(24px, 2.2vw, 44px) clamp(18px, 1.8vw, 36px);
+      align-items: end;
+    }
+
+    .device-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .device-img {
+      width: 100%;
+      max-width: clamp(168px, 14vw, 270px);
+      height: clamp(110px, 9vw, 175px);
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .device-name {
+      font-size: clamp(14px, 1.05vw, 19px);
+      font-weight: 400;
+      color: #18181b;
+      line-height: 1.25;
+    }
+
+    .support-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: clamp(10px, 0.78vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #3f3f46;
+    }
+
+    .support-badge img {
+      width: clamp(14px, 1.05vw, 18px);
+      height: clamp(14px, 1.05vw, 18px);
+      object-fit: contain;
+    }
+
+    .quest-footer-note {
+      margin-top: clamp(24px, 2.2vw, 38px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quest-footer-note .quest-subtitle {
+      font-size: clamp(20px, 1.55vw, 28px);
+      font-weight: 300;
+      color: #18181b;
+    }
+
+    @media (min-width: 1920px) {
+      .devices-section {
+        padding: 96px 72px 120px;
+      }
+      .devices-grid {
+        max-width: 2100px;
+      }
+    }
+
+    /* Highlights Strip */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+    }
+
+    .highlight-card {
+      position: relative;
+      height: clamp(270px, 24vw, 370px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      text-decoration: none;
+      background-color: #0d0d10;
+    }
+
+    .highlight-card > img.card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+      filter: brightness(0.62) contrast(1.05);
+      transform: scale(1);
+      transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+    }
+
+    .highlight-card.purple-card {
+      background: linear-gradient(180deg, #090010 0%, #2a004a 72%, #6d1099 100%);
+    }
+
+    .highlight-card.purple-card > img.card-bg {
+      mix-blend-mode: screen;
+      opacity: 0.48;
+      filter: brightness(0.68) contrast(1.06);
+    }
+
+    .highlight-card.gradient-card > img.card-bg {
+      opacity: 0.46;
+      filter: brightness(0.64) contrast(1.06);
+    }
+
+    .highlight-card:hover > img.card-bg {
+      transform: scale(1.06);
+      opacity: 0.85;
+      filter: brightness(1.08) contrast(1.04);
+    }
+
+    .highlight-card.purple-card:hover > img.card-bg {
+      opacity: 0.96;
+      filter: brightness(1.12) contrast(1.05);
+    }
+
+    .highlight-card.gradient-card:hover > img.card-bg {
+      opacity: 0.92;
+      filter: brightness(1.1) contrast(1.05);
+    }
+
+    .highlight-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0 24px;
+    }
+
+    .highlight-kicker {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .highlight-icon {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      margin: 4px 0;
+    }
+
+    .highlight-title {
+      font-size: clamp(26px, 2.2vw, 36px);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Footer */
+    .footer-links-bar {
+      background-color: #1c1e20;
+      padding: 32px 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-links-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 52px;
+    }
+
+    .footer-col {
+      min-width: 135px;
+    }
+
+    .footer-col .footer-heading {
+      display: block;
+      color: #d4d4d8;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      margin-bottom: 8px;
+    }
+
+    .footer-col a,
+    .footer-col span.footer-sub {
+      display: block;
+      color: #8b8d94;
+      font-size: 12px;
+      font-weight: 400;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+
+    .footer-col a:hover {
+      color: #9ca3af;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      background-color: #0b0d0e;
+      height: 81px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: #71717a;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-legal-right {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 3px;
+    }
+
+    .footer-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #9ca3af;
+      font-size: 30px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .footer-wordmark .word-link {
+      font-weight: 300;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-wordmark .word-enhancer {
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-legal-note {
+      color: #71717a;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .devices-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .device-column + .device-column {
+        border-left: none;
+        border-top: 1px solid #9e9e9e;
+        padding-top: 32px;
+      }
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nav-links a.active-nav {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.is-active {
+      display: block;
+    }
+
+    .subpage-wrap {
+      background-color: #d4d4d4;
+      min-height: calc(100vh - 76px - 190px);
+      padding: 40px clamp(24px, 4vw, 56px) 56px;
+    }
+
+    .subpage-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .subpage-heading {
+      font-size: clamp(32px, 3.6vw, 48px);
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: #111111;
+      margin-bottom: 28px;
+    }
+
+    .about-dev-label {
+      font-size: 14px;
+      font-weight: 400;
+      color: #18181b;
+      margin-bottom: 8px;
+    }
+
+    .about-dev-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .about-avatar {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border: 1px solid #9e9e9e;
+      background-color: #ffffff;
+    }
+
+    .about-dev-name {
+      font-size: 22px;
+      font-weight: 400;
+      color: #111111;
+    }
+
+    .about-qa {
+      max-width: 560px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .about-qa h2 {
+      font-size: 15px;
+      font-weight: 400;
+      color: #18181b;
+      margin-bottom: 4px;
+    }
+
+    .about-qa p {
+      font-size: 14px;
+      font-weight: 300;
+      color: #6b6b70;
+      line-height: 1.45;
+    }
+
+    .req-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 420px) 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .req-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .req-list {
+      list-style: disc;
+      padding-left: 22px;
+      font-size: 16px;
+      font-weight: 300;
+      color: #18181b;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .req-list a,
+    .req-note a {
+      color: #111111;
+      text-decoration: underline;
+    }
+
+    .req-note {
+      max-width: 460px;
+      font-size: 15px;
+      font-weight: 300;
+      color: #18181b;
+      line-height: 1.4;
+      border-top: 1px solid #9e9e9e;
+      padding-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .req-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" data-view="home" class="brand-link" aria-label="Oculus Link Enhancer Home">
+        <img src="Assets/Home/HEADER/Link Enhancer Logo.png" alt="Link Enhancer" class="brand-logo" />
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#support" data-view="support">Support</a>
+        <a href="#about" data-view="about">About</a>
+        <a href="#requirements" data-view="requirements">Requirements</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="view-home" class="view-panel is-active">
+  <!-- DESCRIPTION / WELCOME SECTION -->
+  <section id="top" class="welcome-section">
+    <div class="dash-bar-wrap">
+      <img src="Assets/Home/DESCRIPTION/Dash-Bar.png" alt="Oculus Dash Bar" class="dash-bar-img" />
+    </div>
+    <h1 class="welcome-title">Welcome back to <strong>Rift</strong></h1>
+    <p class="welcome-subtitle">
+      Oculus Link Enhancer is here to make your Rift or Air/Link experience better by giving you a variety of customization options and features with more to come in the future :D
+    </p>
+  </section>
+
+  <!-- DOWNLOAD / HERO BANNER -->
+  <section id="download" class="download-section">
+    <img src="Assets/Home/DOWNLOAD-SECTION/Home Banner.png" alt="Oculus Home Banner" class="download-banner-img" />
+    <div class="download-overlay">
+      <h2 class="download-heading">Oculus Link Enhancer</h2>
+      <p class="download-tagline">Endless personalization awaits.</p>
+      <a
+        href="https://github.com/EmirIsOnWin8/Oculus-Enhancer/releases"
+        class="download-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Download</a>
+    </div>
+  </section>
+
+  <!-- SUPPORTED DEVICES -->
+  <section id="supported-devices" class="devices-section">
+    <h2 class="devices-heading">Supported Devices</h2>
+
+    <div class="devices-grid">
+      <!-- PCVR / Rift -->
+      <div class="device-column">
+        <h3 class="column-title">Oculus Rift Series/PCVR</h3>
+        <div class="pcvr-devices">
+          <div class="device-card">
+            <img src="Assets/Home/SUPPORTED-DEVICES/PCVR-Rift/Rift S.png" alt="Oculus Rift S" class="device-img" />
+            <div class="device-name">Oculus Rift S</div>
+            <div class="support-badge">
+              <img src="Assets/Home/SUPPORTED-DEVICES/Full_Support_Indicator.png" alt="Full Support" />
+              <span>Full Support</span>
+            </div>
+          </div>
+
+          <div class="device-card">
+            <img src="Assets/Home/SUPPORTED-DEVICES/PCVR-Rift/CV1.png" alt="Oculus Rift CV1" class="device-img" />
+            <div class="device-name">Oculus Rift CV1</div>
+            <div class="support-badge">
+              <img src="Assets/Home/SUPPORTED-DEVICES/Full_Support_Indicator.png" alt="Full Support" />
+              <span>Full Support</span>
+            </div>
+          </div>
+
+          <div class="device-card">
+            <img src="Assets/Home/SUPPORTED-DEVICES/PCVR-Rift/SteamVR.png" alt="Revive / SteamVR" class="device-img" />
+            <div class="device-name">Revive/SteamVR</div>
+            <div class="support-badge">
+              <img src="Assets/Home/SUPPORTED-DEVICES/Partial_Support_Indicator.png" alt="Partial Support" />
+              <span>Partial Support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quest Series -->
+      <div class="device-column">
+        <h3 class="column-title">Oculus Quest Series</h3>
+        <div class="quest-devices">
+          <div class="device-card">
+            <img src="Assets/Home/SUPPORTED-DEVICES/Quest/Quest 1.png" alt="Oculus Quest 1" class="device-img" />
+          </div>
+          <div class="device-card">
+            <img src="Assets/Home/SUPPORTED-DEVICES/Quest/Quest 2.png" alt="Meta Quest 2" class="device-img" />
+          </div>
+          <div class="device-card">
+            <img src="Assets/Home/SUPPORTED-DEVICES/Quest/Quest Pro.png" alt="Meta Quest Pro" class="device-img" />
+          </div>
+          <div class="device-card">
+            <img src="Assets/Home/SUPPORTED-DEVICES/Quest/Quest 3.png" alt="Meta Quest 3" class="device-img" />
+          </div>
+          <div class="device-card">
+            <img src="Assets/Home/SUPPORTED-DEVICES/Quest/Quest 3S.png" alt="Meta Quest 3S" class="device-img" />
+          </div>
+          <div class="device-card">
+            <img src="Assets/Home/SUPPORTED-DEVICES/Quest/Quest 3S XBOX.png" alt="Meta Quest 3S Xbox Edition" class="device-img" />
+          </div>
+        </div>
+
+        <div class="quest-footer-note">
+          <div class="quest-subtitle">Oculus Quest using Oculus Link</div>
+          <div class="support-badge">
+            <img src="Assets/Home/SUPPORTED-DEVICES/Full_Support_Indicator.png" alt="Full Support" />
+            <span>Full Support [Via Oculus Link or AirLink]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED / HIGHLIGHTS STRIP -->
+  <section class="highlights-grid" aria-label="Highlights">
+    <a href="https://github.com/memoization/Oculus-Home-Remitted" class="highlight-card" target="_blank" rel="noopener noreferrer">
+      <img src="Assets/Home/FEATURED-PROJ/Home2.png" alt="" class="card-bg" />
+      <div class="highlight-content">
+        <span class="highlight-kicker">Featured Project</span>
+        <img src="Assets/Home/FEATURED-PROJ/Home Icon.png" alt="Home Remitted" class="highlight-icon" />
+        <span class="highlight-title">Home Remitted</span>
+      </div>
+    </a>
+
+    <div class="highlight-card purple-card">
+      <img src="Assets/Home/TOP-FEATURE/FogColor.png" alt="" class="card-bg" />
+      <div class="highlight-content">
+        <span class="highlight-kicker">Top Feature</span>
+        <span class="highlight-title">Dash Fog Color</span>
+      </div>
+    </div>
+
+    <div class="highlight-card gradient-card">
+      <img src="Assets/Home/MOST-UNIQUE/Legacy Gradient.png" alt="" class="card-bg" />
+      <div class="highlight-content">
+        <span class="highlight-kicker">Most Unique</span>
+        <span class="highlight-title">Legacy Gradients</span>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div id="view-about" class="view-panel">
+    <section class="subpage-wrap">
+      <div class="subpage-inner">
+        <h1 class="subpage-heading">ABOUT LINK ENHANCER</h1>
+
+        <div class="about-dev-label">Developer</div>
+        <div class="about-dev-row">
+          <img src="Assets/About/ProfilePicture.jpg" alt="EmirIsOnWin8" class="about-avatar" />
+          <div class="about-dev-name">EmirIsOnWin8</div>
+        </div>
+
+        <div class="about-qa">
+          <div>
+            <h2>What is Oculus Link Enhancer ?</h2>
+            <p>Oculus Link Enhancer is a utility used for changing/personalizing multiple things inside of the Oculus Link Dashboard &amp; Void environment</p>
+          </div>
+          <div>
+            <h2>Why did I make Oculus Link Enhancer?</h2>
+            <p>I made a tool for myself and a friend first which was labeled/labelled as "Oculus-Dash Enhancer" and showed him what it could do and I also did it cause it's abandonware at this point so it needs something new.</p>
+          </div>
+          <div>
+            <h2>What do I plan on achieving with this?</h2>
+            <p>Maybe in a sense "revive" Dash or the "Rift" Platform (I know it sounds extremely unrealistic I just mean to a point where a couple of people know about it here and there and actually have a few constant users)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-requirements" class="view-panel">
+    <section class="subpage-wrap">
+      <div class="subpage-inner">
+        <h1 class="subpage-heading">REQUIREMENTS</h1>
+
+        <div class="req-layout">
+          <img src="Assets/Requirements/CV1_Setup.png" alt="Oculus Rift CV1 setup" class="req-photo" />
+          <div>
+            <ul class="req-list">
+              <li>Oculus PC Software (Meta Horizon/Quest Link)</li>
+              <li>Oculus-Ready PC (compatible for Oculus PCVR)</li>
+              <li>Oculus Rift/Quest (see compatibility list <a href="#devices" data-target-view="home" data-scroll-target="supported-devices">here</a>)</li>
+              <li>Meta account (to be able to use the Oculus Link PC App)</li>
+              <li>Oculus Link Enhancer Tool (download from <a href="https://github.com/EmirIsOnWin8/Oculus-Enhancer/releases" target="_blank" rel="noopener noreferrer">here</a>)</li>
+              <li>Brain &amp; Thinking ability</li>
+            </ul>
+            <p class="req-note">View the README on the GitHub Repo. to find instructions on how to install the tweaks &amp; customizations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-support" class="view-panel">
+    <section class="subpage-wrap">
+      <div class="subpage-inner">
+        <h1 class="subpage-heading">SUPPORT</h1>
+        <div class="about-qa">
+          <div>
+            <h2>Backups &amp; Updates</h2>
+            <p>Back up original Oculus Dash assets before patching, and grab the latest builds from <a href="https://github.com/EmirIsOnWin8/Oculus-Enhancer/releases" target="_blank" rel="noopener noreferrer">Link Enhancer Releases</a>.</p>
+          </div>
+          <div>
+            <h2>Community</h2>
+            <p>Join the Discord Server or check Home Remitted below for community resources.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="support">
+    <div class="footer-links-bar">
+      <div class="footer-links-inner">
+        <div class="footer-col">
+          <span class="footer-heading">COMMUNITY</span>
+          <span class="footer-sub">Discord Server</span>
+        </div>
+        <div class="footer-col">
+          <span class="footer-heading">F. PROJECTS</span>
+          <a href="https://github.com/memoization/Oculus-Home-Remitted" target="_blank" rel="noopener noreferrer">Home Remitted</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-heading">OCULUS LABS</span>
+          <span class="footer-sub">Discord Server</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-wordmark" aria-label="Link Enhancer">
+        <span class="word-link">Link</span>
+        <span class="word-enhancer">Enhancer</span>
+      </span>
+      <div class="footer-legal-right">
+        <span class="footer-legal-note">@2026 EmirIsOnWin8, Not Associated with Meta Platforms/Oculus VR, LLC.</span>
+        <span class="footer-legal-note">Oculus Graphics and Trademarks belong to Meta Platforms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const views = {
+        home: document.getElementById('view-home'),
+        about: document.getElementById('view-about'),
+        requirements: document.getElementById('view-requirements'),
+        support: document.getElementById('view-support')
+      };
+      const navLinks = document.querySelectorAll('.nav-links a[data-view]');
+
+      function showView(viewName, updateHash) {
+        const target = views[viewName] ? viewName : 'home';
+        Object.keys(views).forEach((key) => {
+          views[key].classList.toggle('is-active', key === target);
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('active-nav', link.dataset.view === target);
+        });
+        if (updateHash) {
+          history.replaceState(null, '', '#' + target);
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.addEventListener('click', (e) => {
+        const scrollTrigger = e.target.closest('[data-scroll-target]');
+        if (scrollTrigger) {
+          e.preventDefault();
+          const targetView = scrollTrigger.dataset.targetView || 'home';
+          const targetId = scrollTrigger.dataset.scrollTarget;
+          showView(targetView, true);
+          requestAnimationFrame(() => {
+            const el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          return;
+        }
+        const trigger = e.target.closest('[data-view]');
+        if (!trigger) return;
+        e.preventDefault();
+        showView(trigger.dataset.view, true);
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hash = (location.hash || '#home').replace('#', '');
+        showView(hash, false);
+      });
+
+      const initialHash = (location.hash || '#home').replace('#', '');
+      if (views[initialHash]) {
+        showView(initialHash, false);
+      }
+    })();
+  </script>
+</body>
+</html>
