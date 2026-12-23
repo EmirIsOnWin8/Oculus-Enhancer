@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -20,8 +20,8 @@ namespace OculusDashEnhancer.Manager
         const int SidebarWidth = 200;
         const int DrawerWidth = 320;
         const int ResizeBorder = 6;
-        const string CurrentVersion = "1.0-pre";
-        const string SetupVersion = "v2.0.2-pre";
+        const string CurrentVersion = "PRE 1.1";
+        const string SetupVersion = "v2.0.3";
 
         const int WM_NCHITTEST = 0x0084;
         const int HTCLIENT = 1;
@@ -191,12 +191,12 @@ namespace OculusDashEnhancer.Manager
 
             var options = new PatchOptions();
 
-            // Map to your OculusDashEnhancer.Core.PatchOptions members (no compile failure if names differ).
             SetMemberIfExists(options, "OculusRoot", dashRoot);
             SetMemberIfExists(options, "OculusDashRoot", dashRoot);
             SetMemberIfExists(options, "DashRoot", dashRoot);
             SetMemberIfExists(options, "GridPreset", resolvedGrid);
             SetMemberIfExists(options, "GridName", resolvedGrid);
+            SetMemberIfExists(options, "GridPresetIndex", GridPresetIndexFromName(resolvedGrid));
             SetMemberIfExists(options, "FogColorHex", fogHex);
             SetMemberIfExists(options, "FogColor", restoreDefaults ? Color.Black : fogColor);
             SetMemberIfExists(options, "RestoreOculusLogo", !restoreDefaults && optOculusLogo);
@@ -213,6 +213,13 @@ namespace OculusDashEnhancer.Manager
             SetMemberIfExists(options, "FriendsSearch", !restoreDefaults && optFriendsSearch);
 
             return options;
+        }
+
+        static int GridPresetIndexFromName(string gridName)
+        {
+            if (string.IsNullOrWhiteSpace(gridName)) return 0;
+            int idx = Array.FindIndex(TileNames, t => string.Equals(t, gridName, StringComparison.OrdinalIgnoreCase));
+            return idx >= 0 ? idx : 0;
         }
 
         static void SetMemberIfExists(object target, string name, object value)
@@ -404,12 +411,12 @@ namespace OculusDashEnhancer.Manager
         {
             betaBadge = new Label
             {
-                Text = "PRE",
+                Text = CurrentVersion,
                 Font = new Font(fontCaption.FontFamily, 8f, FontStyle.Bold),
                 ForeColor = Color.FromArgb(145, 150, 158),
                 BackColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle,
-                Size = new Size(46, 22),
+                Size = new Size(64, 22),
                 TextAlign = ContentAlignment.MiddleCenter
             };
         }
