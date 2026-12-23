@@ -1,0 +1,798 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5B748953-412E-4804-ABC3-EEE398EB60A2}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>OculusDashEnhancer</RootNamespace>
+    <AssemblyName>OculusDashEnhancer</AssemblyName>
+    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>oculus_logo_icon_181326.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controls.cs" />
+    <Compile Include="HomeSetup.cs" />
+    <Compile Include="Installer.cs" />
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OculusPaths.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Splash.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="VideoBackground.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="app.manifest" />
+    <EmbeddedResource Include="Assets\OculusSans-Normal.ttf" />
+    <EmbeddedResource Include="Assets\OculusSans-Bold.ttf" />
+    <EmbeddedResource Include="Assets\OculusSans-DemiBold.ttf" />
+    <EmbeddedResource Include="Assets\OculusSans-Light.ttf" />
+    <EmbeddedResource Include="Assets\OculusSans-Regular.ttf" />
+    <EmbeddedResource Include="Assets\OculusSans-SemiBold.ttf" />
+    <EmbeddedResource Include="Assets\OculusSans-Thin.ttf" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\Black-Dotted.dds" />
+    <EmbeddedResource Include="Assets\Black-Dotted.png" />
+    <EmbeddedResource Include="Assets\Black-Grid.dds" />
+    <EmbeddedResource Include="Assets\Black-Grid.png" />
+    <EmbeddedResource Include="Assets\RiftS.png" />
+    <EmbeddedResource Include="Assets\White-Dotted.dds" />
+    <EmbeddedResource Include="Assets\White-Dotted.png" />
+    <EmbeddedResource Include="Assets\White-Grid.dds" />
+    <EmbeddedResource Include="Assets\White-Grid.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\vrBelt_dash_infinity_color.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\HomeIcon.png" />
+    <EmbeddedResource Include="Assets\oc_icon_desktop_filled_24_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_desktop_filled_24_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_desktop_filled_48_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_desktop_filled_48_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_desktop_filled_48_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_library_filled_48_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_library_filled_48_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_library_filled_48_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_meta_filled_48_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_meta_filled_48_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_meta_filled_48_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_notifications_filled_24_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_notifications_filled_24_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_notifications_filled_24_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_notifications_filled_48_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_notifications_filled_48_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_notifications_filled_48_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_settings_filled_48_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_settings_filled_48_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_social_filled_24_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_social_filled_24_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_social_filled_24_d2d2d2%403x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_social_filled_24_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_social_filled_48_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_social_filled_48_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_social_filled_48_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_store_filled_24_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_store_filled_24_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_store_filled_24_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_store_filled_48_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_store_filled_48_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_store_filled_48_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\oc_icon_compass_filled_48_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_compass_filled_48_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_compass_filled_48_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\bundle-gradient-new.txt" />
+    <EmbeddedResource Include="Assets\bundle-gradient-old.txt" />
+    <EmbeddedResource Include="Assets\bundle-home-new.txt" />
+    <EmbeddedResource Include="Assets\bundle-home-old.txt" />
+    <EmbeddedResource Include="Assets\HomeBanner.png" />
+    <EmbeddedResource Include="Assets\bundle-social-js.txt" />
+    <EmbeddedResource Include="Assets\ChatBubble.png" />
+    <EmbeddedResource Include="Assets\SocialBanner.png" />
+    <EmbeddedResource Include="Assets\OculusLogo.png" />
+    <EmbeddedResource Include="Assets\oc_icon_home_filled_48_d2d2d2%401.25x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_home_filled_48_d2d2d2%402x.png" />
+    <EmbeddedResource Include="Assets\oc_icon_home_filled_48_d2d2d2.png" />
+    <EmbeddedResource Include="Assets\cv1.png" />
+    <EmbeddedResource Include="Assets\mute-ambience-cmd.txt" />
+    <EmbeddedResource Include="Assets\cv1_bottom.png" />
+    <EmbeddedResource Include="Assets\r-touch.png" />
+    <EmbeddedResource Include="Assets\cv1_hands.png" />
+    <EmbeddedResource Include="Assets\l-touch.png" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0001.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0002.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0003.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0004.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0005.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0006.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0007.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0008.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0009.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0010.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0011.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0012.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0013.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0014.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0015.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0016.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0017.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0018.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0019.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0020.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0021.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0022.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0023.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0024.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0025.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0026.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0027.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0028.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0029.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0030.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0031.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0032.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0033.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0034.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0035.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0036.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0037.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0038.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0039.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0040.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0041.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0042.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0043.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0044.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0045.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0046.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0047.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0048.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0049.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0050.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0051.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0052.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0053.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0054.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0055.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0056.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0057.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0058.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0059.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0060.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0061.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0062.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0063.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0064.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0065.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0066.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0067.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0068.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0069.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0070.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0071.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0072.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0073.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0074.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0075.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0076.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0077.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0078.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0079.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0080.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0081.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0082.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0083.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0084.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0085.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0086.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0087.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0088.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0089.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0090.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0091.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0092.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0093.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0094.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0095.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0096.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0097.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0098.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0099.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0100.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0101.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0102.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0103.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0104.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0105.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0106.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0107.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0108.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0109.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0110.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0111.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0112.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0113.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0114.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0115.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0116.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0117.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0118.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0119.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0120.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0121.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0122.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0123.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0124.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0125.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0126.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0127.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0128.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0129.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0130.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0131.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0132.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0133.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0134.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0135.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0136.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0137.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0138.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0139.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0140.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0141.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0142.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0143.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0144.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0145.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0146.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0147.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0148.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0149.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0150.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0151.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0152.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0153.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0154.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0155.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0156.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0157.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0158.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0159.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0160.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0161.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0162.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0163.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0164.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0165.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0166.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0167.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0168.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0169.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0170.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0171.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0172.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0173.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0174.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0175.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0176.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0177.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0178.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0179.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0180.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0181.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0182.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0183.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0184.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0185.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0186.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0187.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0188.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0189.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0190.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0191.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0192.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0193.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0194.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0195.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0196.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0197.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0198.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0199.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0200.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0201.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0202.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0203.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0204.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0205.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0206.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0207.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0208.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0209.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0210.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0211.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0212.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0213.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0214.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0215.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0216.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0217.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0218.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0219.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0220.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0221.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0222.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0223.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0224.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0225.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0226.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0227.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0228.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0229.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0230.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0231.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0232.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0233.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0234.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0235.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0236.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0237.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0238.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0239.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0240.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0241.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0242.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0243.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0244.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0245.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0246.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0247.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0248.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0249.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0250.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0251.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0252.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0253.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0254.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0255.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0256.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0257.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0258.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0259.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0260.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0261.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0262.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0263.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0264.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0265.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0266.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0267.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0268.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0269.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0270.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0271.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0272.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0273.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0274.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0275.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0276.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0277.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0278.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0279.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0280.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0281.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0282.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0283.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0284.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0285.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0286.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0287.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0288.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0289.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0290.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0291.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0292.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0293.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0294.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0295.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0296.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0297.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0298.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0299.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0300.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0301.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0302.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0303.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0304.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0305.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0306.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0307.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0308.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0309.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0310.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0311.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0312.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0313.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0314.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0315.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0316.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0317.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0318.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0319.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0320.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0321.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0322.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0323.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0324.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0325.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0326.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0327.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0328.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0329.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0330.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0331.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0332.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0333.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0334.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0335.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0336.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0337.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0338.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0339.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0340.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0341.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0342.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0343.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0344.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0345.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0346.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0347.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0348.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0349.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0350.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0351.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0352.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0353.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0354.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0355.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0356.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0357.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0358.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0359.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0360.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0361.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0362.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0363.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0364.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0365.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0366.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0367.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0368.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0369.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0370.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0371.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0372.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0373.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0374.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0375.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0376.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0377.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0378.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0379.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0380.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0381.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0382.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0383.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0384.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0385.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0386.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0387.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0388.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0389.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0390.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0391.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0392.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0393.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0394.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0395.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0396.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0397.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0398.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0399.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0400.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0401.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0402.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0403.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0404.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0405.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0406.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0407.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0408.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0409.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0410.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0411.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0412.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0413.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0414.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0415.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0416.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0417.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0418.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0419.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0420.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0421.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0422.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0423.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0424.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0425.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0426.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0427.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0428.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0429.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0430.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0431.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0432.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0433.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0434.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0435.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0436.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0437.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0438.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0439.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0440.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0441.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0442.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0443.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0444.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0445.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0446.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0447.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0448.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0449.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0450.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0451.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0452.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0453.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0454.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0455.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0456.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0457.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0458.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0459.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0460.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0461.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0462.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0463.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0464.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0465.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0466.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0467.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0468.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0469.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0470.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0471.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0472.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0473.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0474.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0475.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0476.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0477.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0478.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0479.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0480.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0481.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0482.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0483.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0484.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0485.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0486.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0487.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0488.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0489.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0490.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0491.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0492.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0493.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0494.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0495.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0496.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0497.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0498.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0499.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0500.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0501.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0502.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0503.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0504.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0505.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0506.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0507.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0508.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0509.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0510.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0511.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0512.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0513.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0514.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0515.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0516.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0517.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0518.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0519.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0520.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0521.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0522.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0523.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0524.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0525.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0526.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0527.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0528.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0529.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0530.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0531.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0532.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0533.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0534.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0535.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0536.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0537.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0538.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0539.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0540.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0541.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0542.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0543.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0544.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0545.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0546.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0547.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0548.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0549.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0550.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0551.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0552.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0553.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0554.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0555.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0556.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0557.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0558.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0559.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0560.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0561.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0562.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0563.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0564.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0565.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0566.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0567.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0568.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0569.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0570.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0571.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0572.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0573.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0574.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0575.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0576.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0577.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0578.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0579.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0580.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0581.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0582.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0583.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0584.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0585.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0586.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0587.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0588.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0589.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0590.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0591.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0592.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0593.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0594.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0595.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0596.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0597.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0598.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0599.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0600.jpg" />
+    <EmbeddedResource Include="Assets\FinishAnim\frame_0601.jpg" />
+    <EmbeddedResource Include="Assets\cv1_top.png" />
+    <Content Include="oculus_logo_icon_181326.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OculusDashEnhancer.Core\OculusDashEnhancer.Core.csproj">
+      <Project>{ce5bef5b-2748-47c1-938d-d2bf70a7ae63}</Project>
+      <Name>OculusDashEnhancer.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\OculusDashEnhancer.Manager\bin\$(Configuration)\OculusDashEnhancer.Manager.exe">
+      <LogicalName>Payload.OculusDashEnhancer.Manager.exe</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\OculusDashEnhancer.Core\bin\$(Configuration)\OculusDashEnhancer.Core.dll">
+      <LogicalName>Payload.OculusDashEnhancer.Core.dll</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if not exist "$(TargetDir)Payload" mkdir "$(TargetDir)Payload"
+copy /Y "$(SolutionDir)OculusDashEnhancer.Manager\bin\$(ConfigurationName)\OculusDashEnhancer.Manager.exe" "$(TargetDir)Payload\"
+copy /Y "$(SolutionDir)OculusDashEnhancer.Core\bin\$(ConfigurationName)\OculusDashEnhancer.Core.dll" "$(TargetDir)Payload\"</PostBuildEvent>
+  </PropertyGroup>
+</Project>

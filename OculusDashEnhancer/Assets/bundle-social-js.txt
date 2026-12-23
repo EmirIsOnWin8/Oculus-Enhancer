@@ -1,0 +1,8 @@
+===PEOPLE_OLD===
+function s(){return!0}e.getDefaultViewTab=function(){return'upcoming_events'}
+===PEOPLE_NEW===
+function s(){return!1}e.getDefaultViewTab=function(){return'upcoming_events'}
+===HEIGHT_OLD===
+e.DEFAULT_NUM_BUTTONS=2;var k=
+===HEIGHT_NEW===
+e.DEFAULT_NUM_BUTTONS=5;var k=
