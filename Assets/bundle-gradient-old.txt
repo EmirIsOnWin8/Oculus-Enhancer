@@ -1,1 +1,0 @@
-panel:{backgroundColor:t.OCColors.panel,borderRadius:o.default.isIrisEnabled
