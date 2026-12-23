@@ -14,6 +14,8 @@ Oculus Enhancer is a Tool/Utility for Oculus Link's (Meta Horizon Link's) Dash E
 
 *- Installing Home 2.0 and Remitted Client*
 
+*- Mute Oculus Dash Ambience (Background Noise)*
+
 *- Restoring 2018 Gradient to Panels*
 
 *-Bringing back Home Button (for decoration purposes)*
@@ -24,11 +26,13 @@ Oculus Enhancer is a Tool/Utility for Oculus Link's (Meta Horizon Link's) Dash E
 
 1. Download the Latest Version of **Oculus Enhancer (OculusDashEnhancer)** from [here](https://github.com/EmirIsOnWin8/Oculus-Enhancer/releases/latest).
 2. Open the file you downloaded, **OculusEnhancer.exe** using Administrator Rights.
-3. Select your **"oculus-dash"** folder in **"Program Files/Oculus/Support/"** and press Continue
-4. Customize the **Layout**, **Fog Color** & choose to restore the **2018 Dash-Bar Icons** & **Oculus Logo** to continue.
+3. Select your **"Oculus"** folder in **Program Files** and press Continue
+4. Install the **Oculus Link Manager** Program and continue.
 5. Choose to Install **Home 2.0 & Home Remitted** or skip the **Oculus Home 2.0** Installation.
-6. Restart **Oculus Link (Meta Horizon Link)** and see the changes inside of **Dash** in VR.
+6. Open **Oculus Link Manager** and configure your Oculus Dash to your liking, then Restart the Oculus App and see the changes.
 
 # Planned Features
 
 1. Offline Local Dash Avatar-Editor
+2. Functional Home Button
+3. Oculus Home 1.0 as Dash Environment Background
