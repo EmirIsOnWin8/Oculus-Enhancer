@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -54,6 +54,49 @@ namespace OculusDashEnhancer.Core
                 TargetDds = DefaultTargetDds
             }
         };
+
+        public string Apply(string dashRoot, PatchOptions options)
+        {
+            if (string.IsNullOrWhiteSpace(dashRoot))
+                throw new ArgumentException("Oculus Dash root path is not set.", nameof(dashRoot));
+
+            string targetFolder = ResolveTexturesFolder(dashRoot);
+            string backupFolder = Path.Combine(dashRoot, ".dash-enhancer-backups");
+
+            int index = options != null ? options.GridPresetIndex : 0;
+            if (index < 0 || index >= GridPresets.Count) index = 0;
+
+            string presetKey = GridPresets[index].Key;
+            Assembly assetAsm = Assembly.GetEntryAssembly() ?? Assembly.GetCallingAssembly();
+
+            string status;
+            int replaced = ApplyGridPreset(assetAsm, targetFolder, backupFolder, presetKey, out status);
+            if (replaced == 0)
+                throw new InvalidOperationException(status);
+
+            return status;
+        }
+
+        public string Restore(string dashRoot, PatchOptions options)
+        {
+            if (string.IsNullOrWhiteSpace(dashRoot))
+                throw new ArgumentException("Oculus Dash root path is not set.", nameof(dashRoot));
+
+            string targetFolder = ResolveTexturesFolder(dashRoot);
+            string backupFolder = Path.Combine(dashRoot, ".dash-enhancer-backups");
+
+            string status;
+            RestoreBackups(targetFolder, backupFolder, out status);
+            return status;
+        }
+
+        static string ResolveTexturesFolder(string dashRoot)
+        {
+            string nested = Path.Combine(dashRoot, @"dash\assets\raw\textures");
+            if (Directory.Exists(nested))
+                return nested;
+            return dashRoot;
+        }
 
         public int ApplyGridPreset(
             Assembly assetAssembly,
@@ -119,7 +162,6 @@ namespace OculusDashEnhancer.Core
             if (File.Exists(preferredPath))
                 return preferredName;
 
-            // Fallback if a build uses zero-padded 0006 naming
             string alt = Directory.EnumerateFiles(targetFolder, "*0006*.dds", SearchOption.TopDirectoryOnly)
                 .Select(Path.GetFileName)
                 .FirstOrDefault();
