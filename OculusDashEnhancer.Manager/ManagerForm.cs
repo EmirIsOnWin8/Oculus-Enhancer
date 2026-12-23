@@ -20,8 +20,8 @@ namespace OculusDashEnhancer.Manager
         const int SidebarWidth = 200;
         const int DrawerWidth = 320;
         const int ResizeBorder = 6;
-        const string CurrentVersion = "PRE 1.1";
-        const string SetupVersion = "v2.0.3";
+        const string CurrentVersion = "v2.0.4";
+        const string SetupVersion = "v2.0.4";
 
         const int WM_NCHITTEST = 0x0084;
         const int HTCLIENT = 1;
@@ -74,14 +74,12 @@ namespace OculusDashEnhancer.Manager
         Button openReleaseBtn;
         Label drawerStatusLabel, drawerDetailLabel;
 
-        // Dash sidebar + section views
         Panel dashSidebar, dashRightHost;
         Panel dashGridSection, dashOptionsSection, dashDirSection;
         readonly List<Button> dashNavButtons = new List<Button>();
         Panel dashNavIndicator;
         int activeDashSection;
 
-        // Home tab controls
         HomePhotoAlbumPanel homeAlbumPanel;
         Label homeAlbumPathLabel;
         ComboBox homeShapeCombo;
@@ -106,7 +104,6 @@ namespace OculusDashEnhancer.Manager
         bool drawerOpen;
         bool onboardingActive;
 
-        // Patch configuration state
         string oculusInstallRoot = @"C:\Program Files\Oculus";
         string selectedGridName = "Black-Dotted";
         Color fogColor = ColorTranslator.FromHtml("#66B5A0");
@@ -191,9 +188,9 @@ namespace OculusDashEnhancer.Manager
 
             var options = new PatchOptions();
 
+            SetMemberIfExists(options, "DashRoot", dashRoot);
             SetMemberIfExists(options, "OculusRoot", dashRoot);
             SetMemberIfExists(options, "OculusDashRoot", dashRoot);
-            SetMemberIfExists(options, "DashRoot", dashRoot);
             SetMemberIfExists(options, "GridPreset", resolvedGrid);
             SetMemberIfExists(options, "GridName", resolvedGrid);
             SetMemberIfExists(options, "GridPresetIndex", GridPresetIndexFromName(resolvedGrid));
@@ -278,21 +275,13 @@ namespace OculusDashEnhancer.Manager
                     object[] args = null;
 
                     if (ps.Length == 1 && ps[0].ParameterType.IsInstanceOfType(options))
-                    {
                         args = new object[] { options };
-                    }
                     else if (ps.Length == 2 && ps[0].ParameterType == typeof(string) && ps[1].ParameterType.IsInstanceOfType(options))
-                    {
                         args = new object[] { dashRoot, options };
-                    }
                     else if (ps.Length == 2 && ps[0].ParameterType.IsInstanceOfType(options) && ps[1].ParameterType == typeof(bool))
-                    {
                         args = new object[] { options, restore };
-                    }
                     else if (ps.Length == 0 && restore)
-                    {
                         args = Array.Empty<object>();
-                    }
 
                     if (args == null) continue;
 
@@ -303,8 +292,7 @@ namespace OculusDashEnhancer.Manager
                 }
             }
 
-            throw new MissingMethodException(
-                "DashPatcher does not expose a compatible Apply/Restore overload for PatchOptions.");
+            throw new MissingMethodException("DashPatcher does not expose a compatible Apply/Restore overload for PatchOptions.");
         }
 
         static void ExtractResultStatus(object result, out bool success, out string message)
@@ -477,10 +465,8 @@ namespace OculusDashEnhancer.Manager
 
                 if (map.TryGetValue("OculusDirectory", out string dir) && !string.IsNullOrWhiteSpace(dir))
                     oculusInstallRoot = dir;
-
                 if (map.TryGetValue("GridPreset", out string grid) && !string.IsNullOrWhiteSpace(grid))
                     selectedGridName = grid;
-
                 if (map.TryGetValue("FogColorHex", out string hex) && !string.IsNullOrWhiteSpace(hex))
                 {
                     try { fogColor = ColorTranslator.FromHtml(hex); } catch { }
@@ -671,11 +657,7 @@ namespace OculusDashEnhancer.Manager
             minBtn.Click += (s, e) => WindowState = FormWindowState.Minimized;
 
             settingsBtn = MakeIconButton(settingsImg, "⚙");
-            settingsBtn.Click += (s, e) =>
-            {
-                SelectTab(true);
-                SelectDashSection(2);
-            };
+            settingsBtn.Click += (s, e) => { SelectTab(true); SelectDashSection(2); };
             boltBtn = MakeIconButton(notifNormalImg, "⚡");
             boltBtn.Click += (s, e) => ToggleDrawer();
 
@@ -763,12 +745,7 @@ namespace OculusDashEnhancer.Manager
                 int cx = btn.Width / 2;
                 int cy = btn.Height / 2;
 
-                using (var pen = new Pen(fg, 1.45f)
-                {
-                    StartCap = LineCap.Flat,
-                    EndCap = LineCap.Flat,
-                    LineJoin = LineJoin.Miter
-                })
+                using (var pen = new Pen(fg, 1.45f) { StartCap = LineCap.Flat, EndCap = LineCap.Flat, LineJoin = LineJoin.Miter })
                 {
                     if (glyph == ChromeGlyph.Minimize)
                     {
@@ -843,19 +820,12 @@ namespace OculusDashEnhancer.Manager
             return btn;
         }
 
-        Button MakeOculusPillButton(
-            string text,
-            bool primary = false,
-            int width = 136,
-            int height = 38,
-            Color? backdropColor = null)
+        Button MakeOculusPillButton(string text, bool primary = false, int width = 136, int height = 38, Color? backdropColor = null)
         {
             Color surfaceBackdrop = backdropColor ?? Color.White;
-
             Color restFill = Color.White;
             Color restCasing = Color.FromArgb(20, 22, 26);
             Color restText = Color.FromArgb(20, 22, 26);
-
             Color activeFill = Color.FromArgb(16, 18, 22);
             Color activeCasing = Color.FromArgb(16, 18, 22);
             Color activeText = Color.White;
@@ -885,38 +855,15 @@ namespace OculusDashEnhancer.Manager
 
             fadeTimer.Tick += (s, e) =>
             {
-                if (hovered || pressed || btn.IsDisposed)
-                {
-                    fadeTimer.Stop();
-                    return;
-                }
-
+                if (hovered || pressed || btn.IsDisposed) { fadeTimer.Stop(); return; }
                 double progress = sw.Elapsed.TotalMilliseconds / fadeDurationMs;
-                if (progress >= 1.0)
-                {
-                    blend = 0f;
-                    fadeTimer.Stop();
-                }
-                else
-                {
-                    blend = (float)(1.0 - progress);
-                }
+                if (progress >= 1.0) { blend = 0f; fadeTimer.Stop(); }
+                else { blend = (float)(1.0 - progress); }
                 btn.Invalidate();
             };
 
-            Action snapBlack = () =>
-            {
-                fadeTimer.Stop();
-                blend = 1f;
-                btn.Invalidate();
-            };
-
-            Action startFadeBack = () =>
-            {
-                if (hovered || pressed) return;
-                sw.Restart();
-                fadeTimer.Start();
-            };
+            Action snapBlack = () => { fadeTimer.Stop(); blend = 1f; btn.Invalidate(); };
+            Action startFadeBack = () => { if (hovered || pressed) return; sw.Restart(); fadeTimer.Start(); };
 
             btn.MouseEnter += (s, e) => { hovered = true; snapBlack(); };
             btn.MouseDown += (s, e) => { if (e.Button != MouseButtons.Left) return; pressed = true; snapBlack(); };
@@ -929,49 +876,31 @@ namespace OculusDashEnhancer.Manager
             {
                 var g = e.Graphics;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                Color parentBg = btn.Parent != null ? btn.Parent.BackColor : surfaceBackdrop;
-                g.Clear(parentBg);
+                g.Clear(btn.Parent != null ? btn.Parent.BackColor : surfaceBackdrop);
 
                 RectangleF rect = new RectangleF(1.25f, 1.25f, btn.Width - 2.5f, btn.Height - 2.5f);
                 using (GraphicsPath path = CreateCapsulePath(rect))
                 {
-                    Color fill = LerpColor(restFill, activeFill, blend);
-                    using (var brush = new SolidBrush(fill))
+                    using (var brush = new SolidBrush(LerpColor(restFill, activeFill, blend)))
                         g.FillPath(brush, path);
-
-                    Color casing = LerpColor(restCasing, activeCasing, blend);
-                    using (var pen = new Pen(casing, primary ? 2.2f : 1.75f))
+                    using (var pen = new Pen(LerpColor(restCasing, activeCasing, blend), primary ? 2.2f : 1.75f))
                         g.DrawPath(pen, path);
                 }
 
-                Color textColor = LerpColor(restText, activeText, blend);
                 TextRenderer.DrawText(
-                    g,
-                    btn.Text,
-                    btn.Font,
-                    btn.ClientRectangle,
-                    textColor,
+                    g, btn.Text, btn.Font, btn.ClientRectangle,
+                    LerpColor(restText, activeText, blend),
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
             };
 
-            buttonCleanupActions.Add(() =>
-            {
-                fadeTimer.Stop();
-                fadeTimer.Dispose();
-            });
-
+            buttonCleanupActions.Add(() => { fadeTimer.Stop(); fadeTimer.Dispose(); });
             return btn;
         }
 
         Control MakeOculusToggle(bool initialState, Action<bool> onChanged)
         {
             bool state = initialState;
-            var toggle = new Panel
-            {
-                Size = new Size(46, 26),
-                Cursor = Cursors.Hand,
-                BackColor = Color.White
-            };
+            var toggle = new Panel { Size = new Size(46, 26), Cursor = Cursors.Hand, BackColor = Color.White };
             EnableDoubleBuffering(toggle);
 
             toggle.Click += (s, e) =>
@@ -989,11 +918,8 @@ namespace OculusDashEnhancer.Manager
 
                 RectangleF track = new RectangleF(1, 1, toggle.Width - 2, toggle.Height - 2);
                 using (GraphicsPath path = CreateCapsulePath(track))
-                {
-                    Color trackColor = state ? Color.FromArgb(20, 22, 26) : Color.FromArgb(210, 214, 220);
-                    using (var br = new SolidBrush(trackColor))
-                        g.FillPath(br, path);
-                }
+                using (var br = new SolidBrush(state ? Color.FromArgb(20, 22, 26) : Color.FromArgb(210, 214, 220)))
+                    g.FillPath(br, path);
 
                 if (state)
                 {
@@ -1039,13 +965,7 @@ namespace OculusDashEnhancer.Manager
         {
             var path = new GraphicsPath();
             float diam = Math.Min(bounds.Width, bounds.Height);
-
-            if (bounds.Width <= diam)
-            {
-                path.AddEllipse(bounds);
-                return path;
-            }
-
+            if (bounds.Width <= diam) { path.AddEllipse(bounds); return path; }
             path.AddArc(bounds.X, bounds.Y, diam, diam, 90, 180);
             path.AddArc(bounds.Right - diam, bounds.Y, diam, diam, 270, 180);
             path.CloseFigure();
@@ -1055,11 +975,7 @@ namespace OculusDashEnhancer.Manager
         void TopBar_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button != MouseButtons.Left) return;
-            if (e.Clicks == 2)
-            {
-                ToggleMaximize();
-                return;
-            }
+            if (e.Clicks == 2) { ToggleMaximize(); return; }
             ReleaseCapture();
             SendMessage(Handle, 0xA1, (IntPtr)HTCAPTION, IntPtr.Zero);
         }
@@ -1086,11 +1002,8 @@ namespace OculusDashEnhancer.Manager
             base.WndProc(ref m);
         }
 
-        [DllImport("user32.dll")]
-        static extern bool ReleaseCapture();
-
-        [DllImport("user32.dll")]
-        static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+        [DllImport("user32.dll")] static extern bool ReleaseCapture();
+        [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
         void BuildOnboarding()
         {
@@ -1098,14 +1011,7 @@ namespace OculusDashEnhancer.Manager
             onboardingHost.Controls.Add(directoryStepPanel);
 
             welcomeCenterBox = new Panel { Size = new Size(640, 260), BackColor = Color.White };
-            var welcomeTitle = new Label
-            {
-                Text = "Oculus Link Manager",
-                Font = fontHero,
-                ForeColor = Color.FromArgb(20, 22, 26),
-                AutoSize = true,
-                UseCompatibleTextRendering = false
-            };
+            var welcomeTitle = new Label { Text = "Oculus Link Manager", Font = fontHero, ForeColor = Color.FromArgb(20, 22, 26), AutoSize = true };
             var welcomeBody = new Label
             {
                 Text = "Oculus Link Manager is the primary tool behind\nOculus Link Enhancer. Configure your experience now!",
@@ -1113,17 +1019,11 @@ namespace OculusDashEnhancer.Manager
                 ForeColor = Color.FromArgb(140, 146, 156),
                 TextAlign = ContentAlignment.TopCenter,
                 Size = new Size(640, 62),
-                Location = new Point(0, 66),
-                UseCompatibleTextRendering = false
+                Location = new Point(0, 66)
             };
             var welcomeContinue = MakeOculusPillButton("Continue", primary: true, width: 152, height: 42);
             welcomeContinue.Location = new Point((640 - welcomeContinue.Width) / 2, 156);
-            welcomeContinue.Click += (s, e) =>
-            {
-                welcomeStepPanel.Visible = false;
-                directoryStepPanel.Visible = true;
-                CenterOnboardingBoxes();
-            };
+            welcomeContinue.Click += (s, e) => { welcomeStepPanel.Visible = false; directoryStepPanel.Visible = true; CenterOnboardingBoxes(); };
 
             welcomeCenterBox.Controls.Add(welcomeTitle);
             welcomeCenterBox.Controls.Add(welcomeBody);
@@ -1132,46 +1032,17 @@ namespace OculusDashEnhancer.Manager
             welcomeStepPanel.Controls.Add(welcomeCenterBox);
 
             dirCenterBox = new Panel { Size = new Size(680, 270), BackColor = Color.White };
-            var dirTitle = new Label
-            {
-                Text = "Oculus Link Manager",
-                Font = fontHero,
-                ForeColor = Color.FromArgb(20, 22, 26),
-                AutoSize = true,
-                UseCompatibleTextRendering = false
-            };
-            var dirPrompt = new Label
-            {
-                Text = "please select your Oculus Directory",
-                Font = fontSubHero,
-                ForeColor = Color.FromArgb(140, 146, 156),
-                AutoSize = true,
-                UseCompatibleTextRendering = false
-            };
-            setupDirValueLabel = new Label
-            {
-                Text = $"\"{oculusInstallRoot}\"",
-                Font = fontSubHero,
-                ForeColor = Color.FromArgb(140, 146, 156),
-                AutoSize = true,
-                UseCompatibleTextRendering = false
-            };
+            var dirTitle = new Label { Text = "Oculus Link Manager", Font = fontHero, ForeColor = Color.FromArgb(20, 22, 26), AutoSize = true };
+            var dirPrompt = new Label { Text = "please select your Oculus Directory", Font = fontSubHero, ForeColor = Color.FromArgb(140, 146, 156), AutoSize = true };
+            setupDirValueLabel = new Label { Text = $"\"{oculusInstallRoot}\"", Font = fontSubHero, ForeColor = Color.FromArgb(140, 146, 156), AutoSize = true };
 
             var dirContinue = MakeOculusPillButton("Continue", primary: true, width: 146, height: 42);
             var selectLocationBtn = MakeOculusPillButton("Select Location", primary: false, width: 164, height: 42);
-
             dirContinue.Location = new Point(182, 166);
             selectLocationBtn.Location = new Point(340, 166);
 
             selectLocationBtn.Click += (s, e) => PromptSelectOculusDirectory();
-
-            dirContinue.Click += (s, e) =>
-            {
-                SaveConfig();
-                onboardingActive = false;
-                onboardingHost.Visible = false;
-                SelectTab(isDash: true);
-            };
+            dirContinue.Click += (s, e) => { SaveConfig(); onboardingActive = false; onboardingHost.Visible = false; SelectTab(isDash: true); };
 
             dirCenterBox.Controls.Add(dirTitle);
             dirCenterBox.Controls.Add(dirPrompt);
@@ -1194,17 +1065,13 @@ namespace OculusDashEnhancer.Manager
                 {
                     oculusInstallRoot = dlg.SelectedPath;
                     SaveConfig();
-
                     if (setupDirValueLabel != null)
                     {
                         setupDirValueLabel.Text = $"\"{oculusInstallRoot}\"";
                         setupDirValueLabel.Location = new Point((dirCenterBox.Width - setupDirValueLabel.PreferredWidth) / 2, 102);
                     }
-                    if (dashTargetCaption != null)
-                        dashTargetCaption.Text = "Target: " + ResolveOculusDashRoot(oculusInstallRoot);
-                    if (settingsDirValueLabel != null)
-                        settingsDirValueLabel.Text = oculusInstallRoot;
-
+                    if (dashTargetCaption != null) dashTargetCaption.Text = "Target: " + ResolveOculusDashRoot(oculusInstallRoot);
+                    if (settingsDirValueLabel != null) settingsDirValueLabel.Text = oculusInstallRoot;
                     RedetectHomePaths(clearOverrides: false);
                 }
             }
@@ -1213,14 +1080,9 @@ namespace OculusDashEnhancer.Manager
         void CenterOnboardingBoxes()
         {
             if (welcomeCenterBox != null)
-                welcomeCenterBox.Location = new Point(
-                    Math.Max(16, (onboardingHost.ClientSize.Width - welcomeCenterBox.Width) / 2),
-                    Math.Max(24, (onboardingHost.ClientSize.Height - welcomeCenterBox.Height) / 2 - 20));
-
+                welcomeCenterBox.Location = new Point(Math.Max(16, (onboardingHost.ClientSize.Width - welcomeCenterBox.Width) / 2), Math.Max(24, (onboardingHost.ClientSize.Height - welcomeCenterBox.Height) / 2 - 20));
             if (dirCenterBox != null)
-                dirCenterBox.Location = new Point(
-                    Math.Max(16, (onboardingHost.ClientSize.Width - dirCenterBox.Width) / 2),
-                    Math.Max(24, (onboardingHost.ClientSize.Height - dirCenterBox.Height) / 2 - 20));
+                dirCenterBox.Location = new Point(Math.Max(16, (onboardingHost.ClientSize.Width - dirCenterBox.Width) / 2), Math.Max(24, (onboardingHost.ClientSize.Height - dirCenterBox.Height) / 2 - 20));
         }
 
         void ShowOnboarding()
@@ -1243,14 +1105,10 @@ namespace OculusDashEnhancer.Manager
             {
                 if (isDash) dashTabView.BringToFront();
                 else homeTabView.BringToFront();
-
                 dashTabBtn.ForeColor = isDash ? Color.White : Color.FromArgb(145, 150, 160);
                 homeTabBtn.ForeColor = !isDash ? Color.White : Color.FromArgb(145, 150, 160);
             }
-            finally
-            {
-                contentHost.ResumeLayout(false);
-            }
+            finally { contentHost.ResumeLayout(false); }
         }
 
         void BuildDashTab()
@@ -1260,20 +1118,10 @@ namespace OculusDashEnhancer.Manager
             gridTiles.Clear();
             dashNavButtons.Clear();
 
-            dashSidebar = new Panel
-            {
-                Dock = DockStyle.Left,
-                Width = SidebarWidth,
-                BackColor = Color.White,
-                Padding = new Padding(0, 34, 0, 0)
-            };
+            dashSidebar = new Panel { Dock = DockStyle.Left, Width = SidebarWidth, BackColor = Color.White, Padding = new Padding(0, 34, 0, 0) };
             EnableDoubleBuffering(dashSidebar);
 
-            dashNavIndicator = new Panel
-            {
-                Size = new Size(3, 24),
-                BackColor = Color.FromArgb(20, 22, 26)
-            };
+            dashNavIndicator = new Panel { Size = new Size(3, 24), BackColor = Color.FromArgb(20, 22, 26) };
             dashSidebar.Controls.Add(dashNavIndicator);
 
             string[] items = { "Grid Layout", "Options", "General" };
@@ -1301,12 +1149,7 @@ namespace OculusDashEnhancer.Manager
                 dashSidebar.Controls.Add(navBtn);
             }
 
-            dashRightHost = new Panel
-            {
-                Dock = DockStyle.Fill,
-                BackColor = Color.White,
-                AutoScroll = true
-            };
+            dashRightHost = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, AutoScroll = true };
             EnableDoubleBuffering(dashRightHost);
 
             dashGridSection = BuildDashGridSection();
@@ -1328,14 +1171,9 @@ namespace OculusDashEnhancer.Manager
         {
             activeDashSection = index;
             for (int i = 0; i < dashNavButtons.Count; i++)
-            {
-                dashNavButtons[i].ForeColor = i == index
-                    ? Color.FromArgb(20, 22, 26)
-                    : Color.FromArgb(145, 150, 158);
-            }
+                dashNavButtons[i].ForeColor = i == index ? Color.FromArgb(20, 22, 26) : Color.FromArgb(145, 150, 158);
 
-            Button activeBtn = dashNavButtons[index];
-            dashNavIndicator.Location = new Point(32, activeBtn.Top + 4);
+            dashNavIndicator.Location = new Point(32, dashNavButtons[index].Top + 4);
             dashNavIndicator.BringToFront();
 
             dashGridSection.Visible = index == 0;
@@ -1346,31 +1184,18 @@ namespace OculusDashEnhancer.Manager
         Panel BuildDashGridSection()
         {
             var panel = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
+            panel.Controls.Add(new Label { Text = "Grid Layout", Font = fontTitle, ForeColor = Color.FromArgb(20, 22, 26), Location = new Point(16, 30), AutoSize = true });
 
-            panel.Controls.Add(new Label
-            {
-                Text = "Grid Layout",
-                Font = fontTitle,
-                ForeColor = Color.FromArgb(20, 22, 26),
-                Location = new Point(16, 30),
-                AutoSize = true
-            });
-
-            const int tileSize = 152;
-            const int gap = 22;
-            const int startX = 16;
-            const int startY = 82;
-
+            const int tileSize = 152, gap = 22, startX = 16, startY = 82;
             for (int i = 0; i < TileNames.Length; i++)
             {
-                string tileName = TileNames[i];
                 var tile = new Panel
                 {
                     Size = new Size(tileSize, tileSize),
                     Location = new Point(startX + i * (tileSize + gap), startY),
                     BackColor = Color.FromArgb(242, 244, 247),
                     Cursor = Cursors.Hand,
-                    Tag = tileName
+                    Tag = TileNames[i]
                 };
                 EnableDoubleBuffering(tile);
                 tile.Paint += GridTile_Paint;
@@ -1379,21 +1204,9 @@ namespace OculusDashEnhancer.Manager
                 panel.Controls.Add(tile);
             }
 
-            panel.Controls.Add(new Panel
-            {
-                Location = new Point(16, 258),
-                Size = new Size(700, 1),
-                BackColor = Color.FromArgb(230, 232, 236)
-            });
+            panel.Controls.Add(new Panel { Location = new Point(16, 258), Size = new Size(700, 1), BackColor = Color.FromArgb(230, 232, 236) });
 
-            dashTargetCaption = new Label
-            {
-                Text = "Target: " + ResolveOculusDashRoot(oculusInstallRoot),
-                Font = fontCaption,
-                ForeColor = Color.FromArgb(125, 130, 140),
-                Location = new Point(16, 274),
-                Size = new Size(740, 20)
-            };
+            dashTargetCaption = new Label { Text = "Target: " + ResolveOculusDashRoot(oculusInstallRoot), Font = fontCaption, ForeColor = Color.FromArgb(125, 130, 140), Location = new Point(16, 274), Size = new Size(740, 20) };
             panel.Controls.Add(dashTargetCaption);
 
             var applyBtn = MakeOculusPillButton("Apply", primary: true, width: 132, height: 38);
@@ -1422,181 +1235,65 @@ namespace OculusDashEnhancer.Manager
             };
             panel.Controls.Add(fogBtn);
 
-            fogColorDot = new Panel
-            {
-                Size = new Size(34, 34),
-                Location = new Point(fogBtn.Right + 14, 308),
-                BackColor = Color.White,
-                Cursor = Cursors.Hand
-            };
+            fogColorDot = new Panel { Size = new Size(34, 34), Location = new Point(fogBtn.Right + 14, 308), BackColor = Color.White, Cursor = Cursors.Hand };
             EnableDoubleBuffering(fogColorDot);
             fogColorDot.Paint += (s, e) =>
             {
                 e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
                 e.Graphics.Clear(Color.White);
-                using (var br = new SolidBrush(fogColor))
-                    e.Graphics.FillEllipse(br, 2, 2, fogColorDot.Width - 5, fogColorDot.Height - 5);
-                using (var pen = new Pen(Color.FromArgb(190, 195, 204), 1.2f))
-                    e.Graphics.DrawEllipse(pen, 2, 2, fogColorDot.Width - 5, fogColorDot.Height - 5);
+                using (var br = new SolidBrush(fogColor)) e.Graphics.FillEllipse(br, 2, 2, fogColorDot.Width - 5, fogColorDot.Height - 5);
+                using (var pen = new Pen(Color.FromArgb(190, 195, 204), 1.2f)) e.Graphics.DrawEllipse(pen, 2, 2, fogColorDot.Width - 5, fogColorDot.Height - 5);
             };
             fogColorDot.Click += (s, e) => fogBtn.PerformClick();
             panel.Controls.Add(fogColorDot);
 
-            dashStatusLabel = new Label
-            {
-                Text = "Select a grid tile and fog color, then click Apply to patch Oculus Dash.",
-                Font = fontCaption,
-                ForeColor = Color.FromArgb(125, 130, 140),
-                Location = new Point(16, 360),
-                Size = new Size(740, 48)
-            };
+            dashStatusLabel = new Label { Text = "Select a grid tile and fog color, then click Apply to patch Oculus Dash.", Font = fontCaption, ForeColor = Color.FromArgb(125, 130, 140), Location = new Point(16, 360), Size = new Size(740, 48) };
             panel.Controls.Add(dashStatusLabel);
-
             return panel;
         }
 
         void AddToggleRow(Panel panel, int y, string title, string subtitle, bool initial, Action<bool> onChanged)
         {
-            panel.Controls.Add(new Label
-            {
-                Text = title,
-                Font = fontSectionTitle,
-                ForeColor = Color.FromArgb(20, 22, 26),
-                Location = new Point(16, y),
-                AutoSize = true
-            });
-            panel.Controls.Add(new Label
-            {
-                Text = subtitle,
-                Font = fontBody,
-                ForeColor = Color.FromArgb(135, 140, 150),
-                Location = new Point(16, y + 23),
-                AutoSize = true
-            });
-            var toggle = MakeOculusToggle(initial, v =>
-            {
-                onChanged(v);
-                SaveConfig();
-            });
+            panel.Controls.Add(new Label { Text = title, Font = fontSectionTitle, ForeColor = Color.FromArgb(20, 22, 26), Location = new Point(16, y), AutoSize = true });
+            panel.Controls.Add(new Label { Text = subtitle, Font = fontBody, ForeColor = Color.FromArgb(135, 140, 150), Location = new Point(16, y + 23), AutoSize = true });
+            var toggle = MakeOculusToggle(initial, v => { onChanged(v); SaveConfig(); });
             toggle.Location = new Point(560, y + 8);
             panel.Controls.Add(toggle);
-
-            panel.Controls.Add(new Panel
-            {
-                Location = new Point(16, y + 54),
-                Size = new Size(600, 1),
-                BackColor = Color.FromArgb(230, 232, 236)
-            });
+            panel.Controls.Add(new Panel { Location = new Point(16, y + 54), Size = new Size(600, 1), BackColor = Color.FromArgb(230, 232, 236) });
         }
 
         Panel BuildDashOptionsSection()
         {
             var panel = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, AutoScroll = true };
-
-            panel.Controls.Add(new Label
-            {
-                Text = "Options",
-                Font = fontTitle,
-                ForeColor = Color.FromArgb(20, 22, 26),
-                Location = new Point(16, 30),
-                AutoSize = true
-            });
+            panel.Controls.Add(new Label { Text = "Options", Font = fontTitle, ForeColor = Color.FromArgb(20, 22, 26), Location = new Point(16, 30), AutoSize = true });
 
             int y = 78;
-            AddToggleRow(panel, y,
-                "Restore Oculus Logo on the Dash's Bar",
-                "Replaces vrBelt_dash_infinity_color.png with the classic Oculus logo.",
-                optOculusLogo, v => optOculusLogo = v);
-            y += 68;
+            AddToggleRow(panel, y, "Restore Oculus Logo on the Dash's Bar", "Replaces vrBelt_dash_infinity_color.png with the classic Oculus logo.", optOculusLogo, v => optOculusLogo = v); y += 68;
+            AddToggleRow(panel, y, "Restore Legacy Dash Icons", "Replaces oc_icon*.png assets in the Dash JS folder.", optClassicIcons, v => optClassicIcons = v); y += 68;
+            AddToggleRow(panel, y, "Restore Legacy Gradient", "Patches reactnative.bundle with the classic 2016 panel gradient.", optLegacyGradient, v => optLegacyGradient = v); y += 68;
+            AddToggleRow(panel, y, "Mute Dash Ambience", "Backs up and disables Dash ambient WAVs and Master Bank.bank (silences UI SFX too).", optMuteAmbience, v => optMuteAmbience = v); y += 82;
 
-            AddToggleRow(panel, y,
-                "Restore Legacy Dash Icons",
-                "Replaces oc_icon*.png assets in the Dash JS folder.",
-                optClassicIcons, v => optClassicIcons = v);
-            y += 68;
-
-            AddToggleRow(panel, y,
-                "Restore Legacy Gradient",
-                "Patches reactnative.bundle with the classic 2016 panel gradient.",
-                optLegacyGradient, v => optLegacyGradient = v);
-            y += 68;
-
-            AddToggleRow(panel, y,
-                "Mute Dash Ambience",
-                "Flips enableVoidSound to disabled inside reactnative.bundle.",
-                optMuteAmbience, v => optMuteAmbience = v);
-            y += 82;
-
-            panel.Controls.Add(new Label
-            {
-                Text = "Experimental",
-                Font = fontSectionTitle,
-                ForeColor = Color.FromArgb(215, 58, 58),
-                Location = new Point(16, y),
-                AutoSize = true
-            });
-            y += 30;
-
-            AddToggleRow(panel, y,
-                "Restore Oculus Home Button",
-                "Re-enables the Worlds / Home button on the Oculus Dash bar.",
-                optHomeButton, v => optHomeButton = v);
-            y += 68;
-
-            AddToggleRow(panel, y,
-                "Restore Friends List & Search",
-                "Patches the People section and menu height in reactnative.bundle.",
-                optFriendsSearch, v => optFriendsSearch = v);
-            y += 74;
+            panel.Controls.Add(new Label { Text = "Experimental", Font = fontSectionTitle, ForeColor = Color.FromArgb(215, 58, 58), Location = new Point(16, y), AutoSize = true }); y += 30;
+            AddToggleRow(panel, y, "Restore Oculus Home Button", "Re-enables the Worlds / Home button on the Oculus Dash bar.", optHomeButton, v => optHomeButton = v); y += 68;
+            AddToggleRow(panel, y, "Restore Friends List & Search", "Patches the People section and menu height in reactnative.bundle.", optFriendsSearch, v => optFriendsSearch = v); y += 74;
 
             var applyBtn = MakeOculusPillButton("Apply Changes", primary: true, width: 156, height: 38);
             applyBtn.Location = new Point(16, y);
             applyBtn.Click += (s, e) => RunApplyAllPatches(optionsStatusLabel);
             panel.Controls.Add(applyBtn);
 
-            optionsStatusLabel = new Label
-            {
-                Text = "Changes apply to oculus-dash when you click Apply Changes.",
-                Font = fontCaption,
-                ForeColor = Color.FromArgb(125, 130, 140),
-                Location = new Point(186, y + 11),
-                Size = new Size(440, 28)
-            };
+            optionsStatusLabel = new Label { Text = "Changes apply to oculus-dash when you click Apply Changes.", Font = fontCaption, ForeColor = Color.FromArgb(125, 130, 140), Location = new Point(186, y + 11), Size = new Size(440, 28) };
             panel.Controls.Add(optionsStatusLabel);
-
             return panel;
         }
 
         Panel BuildDashGeneralSection()
         {
             var panel = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
+            panel.Controls.Add(new Label { Text = "General", Font = fontTitle, ForeColor = Color.FromArgb(20, 22, 26), Location = new Point(16, 30), AutoSize = true });
+            panel.Controls.Add(new Label { Text = "Oculus Directory", Font = fontSectionTitle, ForeColor = Color.FromArgb(20, 22, 26), Location = new Point(16, 86), AutoSize = true });
 
-            panel.Controls.Add(new Label
-            {
-                Text = "General",
-                Font = fontTitle,
-                ForeColor = Color.FromArgb(20, 22, 26),
-                Location = new Point(16, 30),
-                AutoSize = true
-            });
-
-            panel.Controls.Add(new Label
-            {
-                Text = "Oculus Directory",
-                Font = fontSectionTitle,
-                ForeColor = Color.FromArgb(20, 22, 26),
-                Location = new Point(16, 86),
-                AutoSize = true
-            });
-
-            settingsDirValueLabel = new Label
-            {
-                Text = oculusInstallRoot,
-                Font = fontBody,
-                ForeColor = Color.FromArgb(135, 140, 150),
-                Location = new Point(16, 110),
-                Size = new Size(440, 22)
-            };
+            settingsDirValueLabel = new Label { Text = oculusInstallRoot, Font = fontBody, ForeColor = Color.FromArgb(135, 140, 150), Location = new Point(16, 110), Size = new Size(440, 22) };
             panel.Controls.Add(settingsDirValueLabel);
 
             var changeDirBtn = MakeOculusPillButton("Change Directory", primary: false, width: 158, height: 36);
@@ -1605,18 +1302,15 @@ namespace OculusDashEnhancer.Manager
             panel.Controls.Add(changeDirBtn);
 
             panel.Controls.Add(new Panel { Location = new Point(16, 150), Size = new Size(600, 1), BackColor = Color.FromArgb(230, 232, 236) });
-
-            var versionLabel = new Label
+            panel.Controls.Add(new Label
             {
-                Text = $"Oculus Link Manager {CurrentVersion} (Setup {SetupVersion})",
+                Text = $"Oculus Link Manager {CurrentVersion}",
                 Font = fontBody,
                 ForeColor = Color.FromArgb(140, 145, 155),
                 Location = new Point(16, 180),
                 Size = new Size(600, 24),
                 TextAlign = ContentAlignment.MiddleCenter
-            };
-            panel.Controls.Add(versionLabel);
-
+            });
             return panel;
         }
 
@@ -1626,9 +1320,7 @@ namespace OculusDashEnhancer.Manager
             string name = panel != null ? panel.Tag as string : null;
             if (name != null)
             {
-                selectedGridName = string.Equals(selectedGridName, name, StringComparison.OrdinalIgnoreCase)
-                    ? null
-                    : name;
+                selectedGridName = string.Equals(selectedGridName, name, StringComparison.OrdinalIgnoreCase) ? null : name;
                 SaveConfig();
                 foreach (var t in gridTiles) t.Invalidate();
             }
@@ -1640,33 +1332,25 @@ namespace OculusDashEnhancer.Manager
             if (tile == null) return;
             string key = tile.Tag as string ?? string.Empty;
             bool selected = string.Equals(key, selectedGridName, StringComparison.OrdinalIgnoreCase);
-            bool isLightGrid = key.IndexOf("white", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                               key.IndexOf("light", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool isLightGrid = key.IndexOf("white", StringComparison.OrdinalIgnoreCase) >= 0 || key.IndexOf("light", StringComparison.OrdinalIgnoreCase) >= 0;
 
             var g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
             if (gridPreviews.TryGetValue(key, out Image preview) && preview != null)
-            {
                 g.DrawImage(preview, new Rectangle(0, 0, tile.Width, tile.Height));
-            }
             else
-            {
                 using (var br = new SolidBrush(isLightGrid ? Color.White : Color.FromArgb(30, 32, 38)))
                     g.FillRectangle(br, tile.ClientRectangle);
-            }
 
             if (isLightGrid)
             {
                 using (var gridPen = new Pen(Color.FromArgb(55, 0, 0, 0), 1f))
                 {
                     const int step = 19;
-                    for (int x = step; x < tile.Width; x += step)
-                        g.DrawLine(gridPen, x, 0, x, tile.Height);
-                    for (int y = step; y < tile.Height; y += step)
-                        g.DrawLine(gridPen, 0, y, tile.Width, y);
+                    for (int x = step; x < tile.Width; x += step) g.DrawLine(gridPen, x, 0, x, tile.Height);
+                    for (int y = step; y < tile.Height; y += step) g.DrawLine(gridPen, 0, y, tile.Width, y);
                 }
-
                 using (var outerPen = new Pen(Color.FromArgb(145, 0, 0, 0), 1.25f))
                     g.DrawRectangle(outerPen, 0.6f, 0.6f, tile.Width - 1.2f, tile.Height - 1.2f);
             }
@@ -1675,16 +1359,9 @@ namespace OculusDashEnhancer.Manager
             {
                 using (var borderPen = new Pen(Color.FromArgb(0, 120, 255), 5f))
                     g.DrawRectangle(borderPen, 2.5f, 2.5f, tile.Width - 5f, tile.Height - 5f);
-
-                Point[] badge =
-                {
-                    new Point(0, 0),
-                    new Point(58, 0),
-                    new Point(0, 58)
-                };
+                Point[] badge = { new Point(0, 0), new Point(58, 0), new Point(0, 58) };
                 using (var badgeBrush = new SolidBrush(Color.FromArgb(0, 120, 255)))
                     g.FillPolygon(badgeBrush, badge);
-
                 using (var checkPen = new Pen(Color.White, 3.2f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
                 {
                     g.DrawLine(checkPen, 11, 22, 18, 29);
@@ -1697,36 +1374,13 @@ namespace OculusDashEnhancer.Manager
         {
             homeTabView.Controls.Clear();
             homeTabView.BackColor = Color.White;
+            if (string.IsNullOrWhiteSpace(homeCameraFolder)) homeCameraFolder = ResolveHomeCameraFolder();
 
-            if (string.IsNullOrWhiteSpace(homeCameraFolder))
-                homeCameraFolder = ResolveHomeCameraFolder();
-
-            var header = new Panel
-            {
-                Dock = DockStyle.Top,
-                Height = 296,
-                BackColor = Color.White
-            };
-
-            header.Controls.Add(new Label
-            {
-                Text = "Virtual Home",
-                Font = fontTitle,
-                ForeColor = Color.FromArgb(20, 22, 26),
-                Location = new Point(24, 18),
-                AutoSize = true
-            });
-
+            var header = new Panel { Dock = DockStyle.Top, Height = 296, BackColor = Color.White };
+            header.Controls.Add(new Label { Text = "Virtual Home", Font = fontTitle, ForeColor = Color.FromArgb(20, 22, 26), Location = new Point(24, 18), AutoSize = true });
             AddHomePathsSection(header, 56);
 
-            homeAlbumPathLabel = new Label
-            {
-                Text = "Camera Album: " + (string.IsNullOrWhiteSpace(homeCameraFolder) ? "Not detected" : homeCameraFolder),
-                Font = fontCaption,
-                ForeColor = Color.FromArgb(125, 130, 140),
-                Location = new Point(24, 244),
-                Size = new Size(740, 18)
-            };
+            homeAlbumPathLabel = new Label { Text = "Camera Album: " + (string.IsNullOrWhiteSpace(homeCameraFolder) ? "Not detected" : homeCameraFolder), Font = fontCaption, ForeColor = Color.FromArgb(125, 130, 140), Location = new Point(24, 244), Size = new Size(740, 18) };
             header.Controls.Add(homeAlbumPathLabel);
 
             var browseBtn = MakeOculusPillButton("Browse Folder", primary: false, width: 136, height: 30);
@@ -1751,20 +1405,13 @@ namespace OculusDashEnhancer.Manager
             refreshBtn.Click += (s, e) => homeAlbumPanel.LoadFolder(homeCameraFolder, includeSubfolders: true);
             header.Controls.Add(refreshBtn);
 
-            homeShapeCombo = new ComboBox
-            {
-                DropDownStyle = ComboBoxStyle.DropDownList,
-                Font = fontBody,
-                Location = new Point(282, 266),
-                Size = new Size(140, 28)
-            };
+            homeShapeCombo = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Font = fontBody, Location = new Point(282, 266), Size = new Size(140, 28) };
             homeShapeCombo.Items.AddRange(new object[] { "Chamfered", "Rectangle", "DiagonalCut" });
             homeShapeCombo.SelectedIndex = 0;
             homeShapeCombo.SelectedIndexChanged += (s, e) =>
             {
                 SharpTileShape shape;
-                if (homeShapeCombo.SelectedItem != null &&
-                    Enum.TryParse(homeShapeCombo.SelectedItem.ToString(), out shape))
+                if (homeShapeCombo.SelectedItem != null && Enum.TryParse(homeShapeCombo.SelectedItem.ToString(), out shape))
                 {
                     homeAlbumPanel.TileShape = shape;
                     homeAlbumPanel.LoadFolder(homeCameraFolder, includeSubfolders: true);
@@ -1772,16 +1419,8 @@ namespace OculusDashEnhancer.Manager
             };
             header.Controls.Add(homeShapeCombo);
 
-            homeAlbumPanel = new HomePhotoAlbumPanel
-            {
-                Dock = DockStyle.Fill,
-                TileShape = SharpTileShape.Chamfered
-            };
-            homeAlbumPanel.PhotoActivated += path =>
-            {
-                try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
-                catch { }
-            };
+            homeAlbumPanel = new HomePhotoAlbumPanel { Dock = DockStyle.Fill, TileShape = SharpTileShape.Chamfered };
+            homeAlbumPanel.PhotoActivated += path => { try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); } catch { } };
             homeAlbumPanel.LoadFolder(homeCameraFolder, includeSubfolders: true);
 
             homeTabView.Controls.Add(homeAlbumPanel);
@@ -1790,22 +1429,8 @@ namespace OculusDashEnhancer.Manager
 
         void AddHomePathsSection(Control parent, int topY)
         {
-            var section = new Panel
-            {
-                Location = new Point(24, topY),
-                Size = new Size(740, 178),
-                BackColor = Color.FromArgb(248, 249, 251),
-                BorderStyle = BorderStyle.FixedSingle
-            };
-
-            section.Controls.Add(new Label
-            {
-                Text = "Detected Home Paths",
-                Font = fontSectionTitle,
-                ForeColor = Color.FromArgb(20, 22, 26),
-                Location = new Point(16, 12),
-                AutoSize = true
-            });
+            var section = new Panel { Location = new Point(24, topY), Size = new Size(740, 178), BackColor = Color.FromArgb(248, 249, 251), BorderStyle = BorderStyle.FixedSingle };
+            section.Controls.Add(new Label { Text = "Detected Home Paths", Font = fontSectionTitle, ForeColor = Color.FromArgb(20, 22, 26), Location = new Point(16, 12), AutoSize = true });
 
             var redetectBtn = MakeOculusPillButton("Re-detect", primary: false, width: 112, height: 28);
             redetectBtn.Location = new Point(612, 10);
@@ -1818,10 +1443,7 @@ namespace OculusDashEnhancer.Manager
             var browseWorldsBtn = MakeOculusPillButton("Set...", primary: false, width: 108, height: 28);
             browseWorldsBtn.Location = new Point(616, 48);
             browseWorldsBtn.Click += (s, e) => SetHomePathManually(isWorlds: true);
-
-            section.Controls.Add(homeWorldsPathBox);
-            section.Controls.Add(homeWorldsStatusLabel);
-            section.Controls.Add(browseWorldsBtn);
+            section.Controls.Add(homeWorldsPathBox); section.Controls.Add(homeWorldsStatusLabel); section.Controls.Add(browseWorldsBtn);
 
             section.Controls.Add(new Label { Text = "Home Remitted", Font = fontBold, Location = new Point(16, 102), Size = new Size(125, 22) });
             homeRemittedPathBox = new TextBox { Font = fontBody, Location = new Point(144, 99), Size = new Size(340, 26), ReadOnly = true, BackColor = Color.White };
@@ -1829,24 +1451,14 @@ namespace OculusDashEnhancer.Manager
             var browseRemittedBtn = MakeOculusPillButton("Set...", primary: false, width: 108, height: 28);
             browseRemittedBtn.Location = new Point(616, 98);
             browseRemittedBtn.Click += (s, e) => SetHomePathManually(isWorlds: false);
-
-            section.Controls.Add(homeRemittedPathBox);
-            section.Controls.Add(homeRemittedStatusLabel);
-            section.Controls.Add(browseRemittedBtn);
+            section.Controls.Add(homeRemittedPathBox); section.Controls.Add(homeRemittedStatusLabel); section.Controls.Add(browseRemittedBtn);
 
             var launchRemittedBtn = MakeOculusPillButton("Launch Home Remitted", primary: true, width: 192, height: 30);
             launchRemittedBtn.Location = new Point(16, 138);
             launchRemittedBtn.Click += (s, e) => LaunchHomeRemitted();
             section.Controls.Add(launchRemittedBtn);
 
-            homeLaunchStatusLabel = new Label
-            {
-                Text = "Auto-detects Home2-Win64-Shipping.exe, Home2Remitted.exe, and Documents\\Oculus Home\\Camera.",
-                Font = fontCaption,
-                ForeColor = Color.FromArgb(125, 130, 140),
-                Location = new Point(218, 144),
-                Size = new Size(506, 24)
-            };
+            homeLaunchStatusLabel = new Label { Text = "Auto-detects Home2-Win64-Shipping.exe, Home2Remitted.exe, and Documents\\Oculus Home\\Camera.", Font = fontCaption, ForeColor = Color.FromArgb(125, 130, 140), Location = new Point(218, 144), Size = new Size(506, 24) };
             section.Controls.Add(homeLaunchStatusLabel);
 
             parent.Controls.Add(section);
@@ -1858,65 +1470,30 @@ namespace OculusDashEnhancer.Manager
             string exePath = FindHomeRemittedExe(homeRemittedFolder);
             if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath))
             {
-                if (homeLaunchStatusLabel != null)
-                {
-                    homeLaunchStatusLabel.ForeColor = Color.FromArgb(180, 95, 20);
-                    homeLaunchStatusLabel.Text = "Home2Remitted.exe not found in the selected folder.";
-                }
+                if (homeLaunchStatusLabel != null) { homeLaunchStatusLabel.ForeColor = Color.FromArgb(180, 95, 20); homeLaunchStatusLabel.Text = "Home2Remitted.exe not found in the selected folder."; }
                 return;
             }
-
             try
             {
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = exePath,
-                    WorkingDirectory = Path.GetDirectoryName(exePath),
-                    UseShellExecute = true
-                });
-
-                if (homeLaunchStatusLabel != null)
-                {
-                    homeLaunchStatusLabel.ForeColor = Color.FromArgb(30, 120, 60);
-                    homeLaunchStatusLabel.Text = "Launched: " + exePath;
-                }
+                Process.Start(new ProcessStartInfo { FileName = exePath, WorkingDirectory = Path.GetDirectoryName(exePath), UseShellExecute = true });
+                if (homeLaunchStatusLabel != null) { homeLaunchStatusLabel.ForeColor = Color.FromArgb(30, 120, 60); homeLaunchStatusLabel.Text = "Launched: " + exePath; }
             }
             catch (Exception ex)
             {
-                if (homeLaunchStatusLabel != null)
-                {
-                    homeLaunchStatusLabel.ForeColor = Color.FromArgb(196, 43, 28);
-                    homeLaunchStatusLabel.Text = "Launch failed: " + ex.Message;
-                }
+                if (homeLaunchStatusLabel != null) { homeLaunchStatusLabel.ForeColor = Color.FromArgb(196, 43, 28); homeLaunchStatusLabel.Text = "Launch failed: " + ex.Message; }
             }
         }
 
         void RedetectHomePaths(bool clearOverrides)
         {
-            if (clearOverrides)
-            {
-                homeWorldsManualOverride = false;
-                homeRemittedManualOverride = false;
-                homeWorldsFolder = null;
-                homeRemittedFolder = null;
-                homeCameraFolder = null;
-            }
-
-            if (!homeWorldsManualOverride || string.IsNullOrWhiteSpace(homeWorldsFolder))
-                homeWorldsFolder = AutoDetectWorldsFolder();
-
-            if (!homeRemittedManualOverride || string.IsNullOrWhiteSpace(homeRemittedFolder))
-                homeRemittedFolder = AutoDetectHomeRemittedFolder();
-
-            if (string.IsNullOrWhiteSpace(homeCameraFolder))
-                homeCameraFolder = ResolveHomeCameraFolder();
+            if (clearOverrides) { homeWorldsManualOverride = false; homeRemittedManualOverride = false; homeWorldsFolder = null; homeRemittedFolder = null; homeCameraFolder = null; }
+            if (!homeWorldsManualOverride || string.IsNullOrWhiteSpace(homeWorldsFolder)) homeWorldsFolder = AutoDetectWorldsFolder();
+            if (!homeRemittedManualOverride || string.IsNullOrWhiteSpace(homeRemittedFolder)) homeRemittedFolder = AutoDetectHomeRemittedFolder();
+            if (string.IsNullOrWhiteSpace(homeCameraFolder)) homeCameraFolder = ResolveHomeCameraFolder();
 
             RefreshHomePathLabels();
-            if (homeAlbumPathLabel != null)
-                homeAlbumPathLabel.Text = "Camera Album: " + homeCameraFolder;
-            if (homeAlbumPanel != null)
-                homeAlbumPanel.LoadFolder(homeCameraFolder, includeSubfolders: true);
-
+            if (homeAlbumPathLabel != null) homeAlbumPathLabel.Text = "Camera Album: " + homeCameraFolder;
+            if (homeAlbumPanel != null) homeAlbumPanel.LoadFolder(homeCameraFolder, includeSubfolders: true);
             SaveConfig();
         }
 
@@ -1929,17 +1506,13 @@ namespace OculusDashEnhancer.Manager
             })
             {
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
-
                 string chosen = dlg.SelectedPath.TrimEnd('\\', '/');
                 if (isWorlds)
                 {
-                    if (string.Equals(Path.GetFileName(chosen), "Home2", StringComparison.OrdinalIgnoreCase) &&
-                        Directory.Exists(chosen))
+                    if (string.Equals(Path.GetFileName(chosen), "Home2", StringComparison.OrdinalIgnoreCase) && Directory.Exists(chosen))
                     {
-                        var parentInfo = Directory.GetParent(chosen);
-                        string parent = parentInfo != null ? parentInfo.FullName : null;
-                        if (!string.IsNullOrEmpty(parent) &&
-                            IsValidWorldsFolder(Path.Combine(parent, "oculus-worlds")))
+                        var parent = Directory.GetParent(chosen)?.FullName;
+                        if (!string.IsNullOrEmpty(parent) && IsValidWorldsFolder(Path.Combine(parent, "oculus-worlds")))
                             chosen = Path.Combine(parent, "oculus-worlds");
                     }
                     homeWorldsFolder = chosen;
@@ -1949,11 +1522,9 @@ namespace OculusDashEnhancer.Manager
                 {
                     if (File.Exists(chosen) && string.Equals(Path.GetFileName(chosen), "Home2Remitted.exe", StringComparison.OrdinalIgnoreCase))
                         chosen = Path.GetDirectoryName(chosen);
-
                     homeRemittedFolder = chosen;
                     homeRemittedManualOverride = true;
                 }
-
                 RefreshHomePathLabels();
                 SaveConfig();
             }
@@ -1968,28 +1539,20 @@ namespace OculusDashEnhancer.Manager
                 homeWorldsStatusLabel.ForeColor = ok ? Color.FromArgb(30, 120, 60) : Color.FromArgb(180, 95, 20);
                 homeWorldsStatusLabel.Text = ok ? (homeWorldsManualOverride ? "Manual (OK)" : "Detected") : "Not found";
             }
-
             if (homeRemittedPathBox != null) homeRemittedPathBox.Text = homeRemittedFolder ?? "";
             if (homeRemittedStatusLabel != null)
             {
                 bool ok = !string.IsNullOrEmpty(FindHomeRemittedExe(homeRemittedFolder));
                 homeRemittedStatusLabel.ForeColor = ok ? Color.FromArgb(30, 120, 60) : Color.FromArgb(180, 95, 20);
-                homeRemittedStatusLabel.Text = ok ? (homeRemittedManualOverride ? "Manual (OK)" : "Detected") : "Not found";
+                homeRemittedStatusLabel.Text = ok ? (homeWorldsManualOverride ? "Manual (OK)" : "Detected") : "Not found";
             }
         }
 
         string AutoDetectWorldsFolder()
         {
             string dashRoot = ResolveOculusDashRoot(oculusInstallRoot);
-            DirectoryInfo dashDir = new DirectoryInfo(dashRoot);
-            string supportDir = dashDir.Parent != null ? dashDir.Parent.FullName : dashRoot;
-
-            var candidates = new List<string>
-            {
-                Path.Combine(supportDir, "oculus-worlds"),
-                Path.Combine(dashRoot, "oculus-worlds")
-            };
-
+            string supportDir = new DirectoryInfo(dashRoot).Parent?.FullName ?? dashRoot;
+            var candidates = new List<string> { Path.Combine(supportDir, "oculus-worlds"), Path.Combine(dashRoot, "oculus-worlds") };
             foreach (var drive in DriveInfo.GetDrives())
             {
                 try
@@ -2001,15 +1564,12 @@ namespace OculusDashEnhancer.Manager
                 }
                 catch { }
             }
-
             return candidates.Distinct(StringComparer.OrdinalIgnoreCase).FirstOrDefault(IsValidWorldsFolder) ?? candidates[0];
         }
 
-        static bool IsValidWorldsFolder(string folder)
-        {
-            if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)) return false;
-            return File.Exists(Path.Combine(folder, "Home2", "Binaries", "Win64", "Home2-Win64-Shipping.exe"));
-        }
+        static bool IsValidWorldsFolder(string folder) =>
+            !string.IsNullOrWhiteSpace(folder) && Directory.Exists(folder) &&
+            File.Exists(Path.Combine(folder, "Home2", "Binaries", "Win64", "Home2-Win64-Shipping.exe"));
 
         static string AutoDetectHomeRemittedFolder()
         {
@@ -2025,11 +1585,7 @@ namespace OculusDashEnhancer.Manager
                 }
                 catch { }
             }
-
-            return candidates.Distinct(StringComparer.OrdinalIgnoreCase)
-                .FirstOrDefault(c => !string.IsNullOrEmpty(FindHomeRemittedExe(c)))
-                ?? candidates.FirstOrDefault()
-                ?? @"C:\Program Files\Home2Remitted";
+            return candidates.Distinct(StringComparer.OrdinalIgnoreCase).FirstOrDefault(c => !string.IsNullOrEmpty(FindHomeRemittedExe(c))) ?? candidates.FirstOrDefault() ?? @"C:\Program Files\Home2Remitted";
         }
 
         static string FindHomeRemittedExe(string folder)
@@ -2037,8 +1593,7 @@ namespace OculusDashEnhancer.Manager
             if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)) return null;
             string direct = Path.Combine(folder, "Home2Remitted.exe");
             if (File.Exists(direct)) return direct;
-            try { return Directory.GetFiles(folder, "Home2Remitted.exe", SearchOption.AllDirectories).FirstOrDefault(); }
-            catch { return null; }
+            try { return Directory.GetFiles(folder, "Home2Remitted.exe", SearchOption.AllDirectories).FirstOrDefault(); } catch { return null; }
         }
 
         string ResolveHomeCameraFolder()
@@ -2047,112 +1602,44 @@ namespace OculusDashEnhancer.Manager
             string pics = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
             string localApp = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             string dashRoot = ResolveOculusDashRoot(oculusInstallRoot);
-
             string[] candidates =
             {
-                Path.Combine(docs, "Oculus Home", "Camera"),
-                Path.Combine(docs, "Oculus Home"),
-                Path.Combine(pics, "Oculus"),
-                Path.Combine(pics, "Oculus Home"),
-                Path.Combine(docs, "Oculus", "Screenshots"),
-                Path.Combine(localApp, "Oculus", "Screenshots"),
+                Path.Combine(docs, "Oculus Home", "Camera"), Path.Combine(docs, "Oculus Home"),
+                Path.Combine(pics, "Oculus"), Path.Combine(pics, "Oculus Home"),
+                Path.Combine(docs, "Oculus", "Screenshots"), Path.Combine(localApp, "Oculus", "Screenshots"),
                 Path.Combine(dashRoot, "Screenshots")
             };
-
             return candidates.FirstOrDefault(Directory.Exists) ?? Path.Combine(docs, "Oculus Home");
         }
 
         void BuildNotificationDrawer()
         {
             scrim.Click += (s, e) => CloseDrawer();
-
-            drawer.Controls.Add(new Label
-            {
-                Text = "Notifications",
-                ForeColor = Color.White,
-                Font = fontDrawerTitle,
-                Location = new Point(20, 18),
-                AutoSize = true
-            });
-
-            drawerStatusLabel = new Label
-            {
-                Text = "Checking GitHub builds...",
-                ForeColor = Color.FromArgb(200, 205, 214),
-                Font = fontBold,
-                Location = new Point(20, 64),
-                Size = new Size(DrawerWidth - 40, 24)
-            };
-
-            drawerDetailLabel = new Label
-            {
-                Text = "Manager: " + CurrentVersion + "\nSetup: " + SetupVersion,
-                ForeColor = Color.FromArgb(155, 162, 175),
-                Font = fontBody,
-                Location = new Point(20, 92),
-                Size = new Size(DrawerWidth - 40, 72)
-            };
-
-            openReleaseBtn = MakeOculusPillButton(
-                "View Release",
-                primary: true,
-                width: 138,
-                height: 36,
-                backdropColor: Color.FromArgb(24, 26, 31));
+            drawer.Controls.Add(new Label { Text = "Notifications", ForeColor = Color.White, Font = fontDrawerTitle, Location = new Point(20, 18), AutoSize = true });
+            drawerStatusLabel = new Label { Text = "Checking GitHub builds...", ForeColor = Color.FromArgb(200, 205, 214), Font = fontBold, Location = new Point(20, 64), Size = new Size(DrawerWidth - 40, 24) };
+            drawerDetailLabel = new Label { Text = "Release: " + CurrentVersion, ForeColor = Color.FromArgb(155, 162, 175), Font = fontBody, Location = new Point(20, 92), Size = new Size(DrawerWidth - 40, 72) };
+            openReleaseBtn = MakeOculusPillButton("View Release", primary: true, width: 138, height: 36, backdropColor: Color.FromArgb(24, 26, 31));
             openReleaseBtn.Enabled = false;
             openReleaseBtn.Location = new Point(20, 180);
-            openReleaseBtn.Click += (s, e) =>
-            {
-                try { Process.Start(releasesUrl); } catch { }
-            };
-
-            drawer.Controls.Add(drawerStatusLabel);
-            drawer.Controls.Add(drawerDetailLabel);
-            drawer.Controls.Add(openReleaseBtn);
+            openReleaseBtn.Click += (s, e) => { try { Process.Start(releasesUrl); } catch { } };
+            drawer.Controls.Add(drawerStatusLabel); drawer.Controls.Add(drawerDetailLabel); drawer.Controls.Add(openReleaseBtn);
         }
 
-        void ToggleDrawer()
-        {
-            if (drawerOpen) CloseDrawer();
-            else OpenDrawer();
-        }
-
-        void OpenDrawer()
-        {
-            drawerOpen = true;
-            scrim.Visible = true;
-            drawer.Visible = true;
-            scrim.BringToFront();
-            drawer.BringToFront();
-            slideTimer.Start();
-        }
-
-        void CloseDrawer()
-        {
-            drawerOpen = false;
-            slideTimer.Start();
-        }
+        void ToggleDrawer() { if (drawerOpen) CloseDrawer(); else OpenDrawer(); }
+        void OpenDrawer() { drawerOpen = true; scrim.Visible = true; drawer.Visible = true; scrim.BringToFront(); drawer.BringToFront(); slideTimer.Start(); }
+        void CloseDrawer() { drawerOpen = false; slideTimer.Start(); }
 
         void OnSlideTick(object sender, EventArgs e)
         {
             int targetX = drawerOpen ? ClientSize.Width - DrawerWidth : ClientSize.Width;
             int delta = targetX - drawer.Left;
             int step = Math.Sign(delta) * Math.Max(12, Math.Abs(delta) / 4);
-
             if (Math.Abs(delta) <= Math.Abs(step))
             {
-                drawer.Left = targetX;
-                slideTimer.Stop();
-                if (!drawerOpen)
-                {
-                    drawer.Visible = false;
-                    scrim.Visible = false;
-                }
+                drawer.Left = targetX; slideTimer.Stop();
+                if (!drawerOpen) { drawer.Visible = false; scrim.Visible = false; }
             }
-            else
-            {
-                drawer.Left += step;
-            }
+            else drawer.Left += step;
         }
 
         void LayoutOverlay()
@@ -2166,7 +1653,6 @@ namespace OculusDashEnhancer.Manager
         {
             ReleaseCheckResult info = await updateService.CheckLatestAsync(CurrentVersion);
             if (IsDisposed) return;
-
             releasesUrl = info.ReleasesUrl;
 
             if (!info.CheckedOk)
@@ -2174,59 +1660,35 @@ namespace OculusDashEnhancer.Manager
                 if (notifNormalImg != null) boltBtn.Image = notifNormalImg;
                 boltBtn.ForeColor = Color.FromArgb(180, 184, 192);
                 drawerStatusLabel.Text = "Couldn't reach GitHub";
-                drawerDetailLabel.Text = $"Manager: {CurrentVersion}\nSetup: {SetupVersion}\nOffline or rate-limited.";
+                drawerDetailLabel.Text = $"Release: {CurrentVersion}\nOffline or rate-limited.";
                 openReleaseBtn.Enabled = true;
                 return;
             }
 
-            if (info.UpdateAvailable && notifIncomingImg != null)
-                boltBtn.Image = notifIncomingImg;
-            else if (notifNormalImg != null)
-                boltBtn.Image = notifNormalImg;
-
+            boltBtn.Image = (info.UpdateAvailable && notifIncomingImg != null) ? notifIncomingImg : notifNormalImg;
             boltBtn.ForeColor = info.UpdateAvailable ? Color.FromArgb(80, 180, 255) : Color.White;
             string preTag = info.IsPrerelease ? " (pre-release)" : "";
-            drawerStatusLabel.Text = info.UpdateAvailable
-                ? $"New build: {info.LatestTag}{preTag}"
-                : $"Up to date ({CurrentVersion})";
+            drawerStatusLabel.Text = info.UpdateAvailable ? $"New build: {info.LatestTag}{preTag}" : $"Up to date ({CurrentVersion})";
             drawerDetailLabel.Text = info.UpdateAvailable
-                ? $"Manager: {CurrentVersion}\nSetup: {SetupVersion}\nLatest tag: {info.LatestTag}"
-                : $"Manager: {CurrentVersion}\nSetup: {SetupVersion}";
+                ? $"Release: {CurrentVersion}\nLatest tag: {info.LatestTag}"
+                : $"Release: {CurrentVersion}";
             openReleaseBtn.Enabled = info.UpdateAvailable;
         }
 
         void CleanupResources()
         {
-            foreach (var cleanup in buttonCleanupActions)
-            {
-                try { cleanup(); } catch { }
-            }
+            foreach (var cleanup in buttonCleanupActions) { try { cleanup(); } catch { } }
             buttonCleanupActions.Clear();
-
-            if (slideTimer != null) slideTimer.Dispose();
-            if (fontHero != null) fontHero.Dispose();
-            if (fontSubHero != null) fontSubHero.Dispose();
-            if (fontNav != null) fontNav.Dispose();
-            if (fontTitle != null) fontTitle.Dispose();
-            if (fontSectionTitle != null) fontSectionTitle.Dispose();
-            if (fontDrawerTitle != null) fontDrawerTitle.Dispose();
-            if (fontBold != null) fontBold.Dispose();
-            if (fontBody != null) fontBody.Dispose();
-            if (fontCaption != null) fontCaption.Dispose();
-
+            slideTimer?.Dispose();
+            fontHero?.Dispose(); fontSubHero?.Dispose(); fontNav?.Dispose(); fontTitle?.Dispose();
+            fontSectionTitle?.Dispose(); fontDrawerTitle?.Dispose(); fontBold?.Dispose(); fontBody?.Dispose(); fontCaption?.Dispose();
             foreach (var pfc in fontCollections) pfc.Dispose();
             fontCollections.Clear();
-
             foreach (var ptr in fontBuffers) Marshal.FreeCoTaskMem(ptr);
             fontBuffers.Clear();
-
-            foreach (var img in gridPreviews.Values)
-                if (img != null) img.Dispose();
+            foreach (var img in gridPreviews.Values) img?.Dispose();
             gridPreviews.Clear();
-
-            if (notifNormalImg != null) notifNormalImg.Dispose();
-            if (notifIncomingImg != null) notifIncomingImg.Dispose();
-            if (settingsImg != null) settingsImg.Dispose();
+            notifNormalImg?.Dispose(); notifIncomingImg?.Dispose(); settingsImg?.Dispose();
         }
     }
 }
