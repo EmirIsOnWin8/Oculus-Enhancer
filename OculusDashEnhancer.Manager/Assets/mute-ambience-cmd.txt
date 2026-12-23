@@ -1,0 +1,16 @@
+﻿param([string]$DashRoot, [bool]$Mute)
+$files = Get-ChildItem -Path $DashRoot -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Name -in @('mus_void_ambisonic.wav', 'mus_void_ambisonic.wav.bak') }
+foreach ($f in $files) {
+  $dir = $f.DirectoryName
+  $wav = Join-Path $dir 'mus_void_ambisonic.wav'
+  $bak = Join-Path $dir 'mus_void_ambisonic.wav.bak'
+  if ($Mute) {
+    if ((Test-Path -LiteralPath $wav) -and -not (Test-Path -LiteralPath $bak)) {
+      Rename-Item -LiteralPath $wav -NewName 'mus_void_ambisonic.wav.bak' -Force
+    }
+  } else {
+    if ((Test-Path -LiteralPath $bak) -and -not (Test-Path -LiteralPath $wav)) {
+      Rename-Item -LiteralPath $bak -NewName 'mus_void_ambisonic.wav' -Force
+    }
+  }
+}
