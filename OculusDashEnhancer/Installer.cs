@@ -15,7 +15,7 @@ namespace OculusDashEnhancer
 {
     public static class ReleaseInfo
     {
-        public const string CurrentVersion = "2.0.3";
+        public const string CurrentVersion = "2.0.4";
         public const string RepoOwner = "EmirIsOnWin8";
         public const string RepoName = "Oculus-Enhancer";
         public const string ReleasesApiUrl = "https://api.github.com/repos/EmirIsOnWin8/Oculus-Enhancer/releases?per_page=20";
@@ -50,7 +50,7 @@ namespace OculusDashEnhancer
 
         public static async Task<UpdateCheckResult> CheckForPreReleaseUpdateAsync(string currentVersion = ReleaseInfo.CurrentVersion)
         {
-            var current = ParseVersion(currentVersion) ?? new Version(2, 0, 3, 0);
+            var current = ParseVersion(currentVersion) ?? new Version(2, 0, 4, 0);
             var result = new UpdateCheckResult
             {
                 LatestTag = currentVersion,
